@@ -6,17 +6,16 @@ import javax.swing.JPanel
 import javax.swing.JComponent
 
 import com.intellij.util.ui.JBUI
-import com.intellij.openapi.ui.Messages
+import com.intellij.openapi.ui.ComboBox
+import com.intellij.ui.components.JBTextArea
 import com.intellij.ui.components.JBCheckBox
-import com.intellij.openapi.ui.TextBrowseFolderListener
 import com.intellij.openapi.ui.TextFieldWithBrowseButton
 import com.intellij.openapi.options.SearchableConfigurable
-import com.intellij.openapi.application.ApplicationManager
-import com.intellij.openapi.fileChooser.FileChooserDescriptor
 
 import ms.shogun.devpack.ShogunBundle.message
 import ms.shogun.devpack.settings.ui.SettingsUi
 import ms.shogun.devpack.settings.ui.SettingsNotice
+import ms.shogun.devpack.ai.codex.CodexPermissionMode
 import ms.shogun.devpack.settings.ShogunDevPackSettings
 
 /**
@@ -27,7 +26,10 @@ import ms.shogun.devpack.settings.ShogunDevPackSettings
  */
 class CodexConfigurable : SearchableConfigurable {
     private var codexEnabledCheckBox: JBCheckBox? = null
+    private var additionalArgumentsTextArea: JBTextArea? = null
+    private var resumeProjectSessionCheckBox: JBCheckBox? = null
     private var codexPathTextField: TextFieldWithBrowseButton? = null
+    private var permissionModeComboBox: ComboBox<CodexPermissionMode>? = null
 
     override fun getId(): String = "ms.shogun.devpack.settings.ai-terminal.codex"
 
@@ -35,12 +37,17 @@ class CodexConfigurable : SearchableConfigurable {
 
     override fun createComponent(): JComponent {
         codexEnabledCheckBox = JBCheckBox(message("settings.ai.codex.enabled"))
-        codexPathTextField = pathTextField(
+        codexPathTextField = SettingsUi.executablePathTextField(
             title = message("settings.ai.codex.path.browse-title"),
             description = message("settings.ai.codex.path.browse-description")
         )
+        resumeProjectSessionCheckBox = JBCheckBox(message("settings.ai.codex.resume-project-session"))
+        permissionModeComboBox = ComboBox(CodexPermissionMode.entries.toTypedArray())
+        additionalArgumentsTextArea = SettingsUi.wrappingTextArea(rows = 3)
 
-        registerEnabledStateBinding(requireNotNull(codexEnabledCheckBox), requireNotNull(codexPathTextField))
+        codexEnabledCheckBox?.addActionListener {
+            updateEnabledStates()
+        }
 
         return JPanel(GridBagLayout()).apply {
             border = JBUI.Borders.emptyTop(8)
@@ -51,6 +58,15 @@ class CodexConfigurable : SearchableConfigurable {
             add(SettingsUi.label(message("settings.ai.codex.path")), SettingsUi.fullWidthConstraints(row = 3, topInset = 12))
             add(requireNotNull(codexPathTextField), SettingsUi.fullWidthConstraints(row = 4, topInset = 4))
             add(SettingsUi.description(message("settings.ai.codex.path.description")), SettingsUi.fullWidthConstraints(row = 5, topInset = 2))
+            add(SettingsUi.sectionSeparator(message("settings.ai.codex.default-settings")), SettingsUi.fullWidthConstraints(row = 6, topInset = 16))
+            add(requireNotNull(resumeProjectSessionCheckBox), SettingsUi.fullWidthConstraints(row = 7, topInset = 10))
+            add(SettingsUi.description(message("settings.ai.codex.resume-project-session.default-description")), SettingsUi.fullWidthConstraints(row = 8, topInset = 2, leftInset = 8))
+            add(SettingsUi.label(message("settings.ai.codex.permission-mode")), SettingsUi.fullWidthConstraints(row = 9, topInset = 12))
+            add(requireNotNull(permissionModeComboBox), SettingsUi.fullWidthConstraints(row = 10, topInset = 4))
+            add(SettingsUi.description(message("settings.ai.codex.permission-mode.description")), SettingsUi.fullWidthConstraints(row = 11, topInset = 2))
+            add(SettingsUi.label(message("settings.ai.codex.additional-arguments")), SettingsUi.fullWidthConstraints(row = 12, topInset = 12))
+            add(SettingsUi.verticalScrollPane(requireNotNull(additionalArgumentsTextArea)), SettingsUi.fullWidthConstraints(row = 13, topInset = 4))
+            add(SettingsUi.description(message("settings.ai.codex.additional-arguments.default-description")), SettingsUi.fullWidthConstraints(row = 14, topInset = 2))
             add(JPanel(), SettingsUi.fillerConstraints())
         }
     }
@@ -59,7 +75,10 @@ class CodexConfigurable : SearchableConfigurable {
         val settings = ShogunDevPackSettings.instance
 
         return codexEnabledCheckBox?.isSelected != settings.codexEnabled
-            || normalizedPath(codexPathTextField) != settings.codexPath
+            || SettingsUi.normalizedPath(codexPathTextField) != settings.codexPath
+            || resumeProjectSessionCheckBox?.isSelected != settings.codexResumeProjectSession
+            || selectedPermissionMode() != CodexPermissionMode.from(settings.codexPermissionMode)
+            || SettingsUi.normalizedText(additionalArgumentsTextArea) != settings.codexAdditionalArguments
     }
 
     override fun apply() {
@@ -67,10 +86,13 @@ class CodexConfigurable : SearchableConfigurable {
         val restartRequired = settings.codexEnabled != (codexEnabledCheckBox?.isSelected == true)
 
         settings.codexEnabled = codexEnabledCheckBox?.isSelected == true
-        settings.codexPath = normalizedPath(codexPathTextField)
+        settings.codexPath = SettingsUi.normalizedPath(codexPathTextField)
+        settings.codexResumeProjectSession = resumeProjectSessionCheckBox?.isSelected == true
+        settings.codexPermissionMode = selectedPermissionMode().name
+        settings.codexAdditionalArguments = SettingsUi.normalizedText(additionalArgumentsTextArea)
 
         if (restartRequired) {
-            promptRestart()
+            SettingsUi.promptRestart()
         }
     }
 
@@ -79,99 +101,45 @@ class CodexConfigurable : SearchableConfigurable {
 
         codexEnabledCheckBox?.isSelected = settings.codexEnabled
         codexPathTextField?.text = settings.codexPath.orEmpty()
+        resumeProjectSessionCheckBox?.isSelected = settings.codexResumeProjectSession
+        permissionModeComboBox?.selectedItem = CodexPermissionMode.from(settings.codexPermissionMode)
+        additionalArgumentsTextArea?.text = settings.codexAdditionalArguments.orEmpty()
 
-        updatePathEnabledStates()
+        updateEnabledStates()
     }
 
     override fun disposeUIResources() {
+        additionalArgumentsTextArea = null
+        resumeProjectSessionCheckBox = null
+        permissionModeComboBox = null
         codexPathTextField = null
         codexEnabledCheckBox = null
     }
 
     /**
-     * Enables or disables a path field together with its parent checkbox.
-     *
-     * @param checkBox Checkbox controlling the field state.
-     * @param textField Path field controlled by the checkbox.
+     * Refreshes enabled states for all Codex settings fields.
      *
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun registerEnabledStateBinding(checkBox: JBCheckBox, textField: TextFieldWithBrowseButton) {
-        checkBox.addActionListener {
-            textField.isEnabled = checkBox.isSelected
-        }
+    private fun updateEnabledStates() {
+        val enabled = codexEnabledCheckBox?.isSelected == true
+
+        codexPathTextField?.isEnabled = enabled
+        resumeProjectSessionCheckBox?.isEnabled = enabled
+        permissionModeComboBox?.isEnabled = enabled
+        additionalArgumentsTextArea?.isEnabled = enabled
     }
 
     /**
-     * Refreshes enabled states for all Codex path fields.
+     * Returns the selected Codex permission mode.
+     *
+     * @return Selected permission mode, or workspace-write when unset.
      *
      * @author Almighty-Shogun
-     * @since 1.0.0
+     * @since Unreleased
      */
-    private fun updatePathEnabledStates() {
-        codexPathTextField?.isEnabled = codexEnabledCheckBox?.isSelected == true
-    }
+    private fun selectedPermissionMode(): CodexPermissionMode =
+        permissionModeComboBox?.selectedItem as? CodexPermissionMode ?: CodexPermissionMode.WORKSPACE_WRITE
 
-    /**
-     * Creates a path field with a browse button and bounded preferred width.
-     *
-     * @param title Browse dialog title.
-     * @param description Browse dialog description.
-     *
-     * @return Browse-capable text field used for executable paths.
-     *
-     * @author Almighty-Shogun
-     * @since 1.0.0
-     */
-    private fun pathTextField(title: String, description: String): TextFieldWithBrowseButton =
-        TextFieldWithBrowseButton().apply {
-            addBrowseFolderListener(
-                TextBrowseFolderListener(
-                    FileChooserDescriptor(true, false, false, false, false, false)
-                        .withTitle(title)
-                        .withDescription(description),
-                )
-            )
-        }
-
-    /**
-     * Converts blank path input into a nullable setting value.
-     *
-     * @param textField Text field containing a path value.
-     *
-     * @return Trimmed path, or `null` when blank.
-     *
-     * @author Almighty-Shogun
-     * @since 1.0.0
-     */
-    private fun normalizedPath(textField: TextFieldWithBrowseButton?): String? =
-        textField
-            ?.text
-            ?.trim()
-            ?.let { path ->
-                path.ifEmpty {
-                    null
-                }
-            }
-
-    /**
-     * Asks the user whether the IDE should restart after changing tool window registration settings.
-     *
-     * @author Almighty-Shogun
-     * @since 1.0.0
-     */
-    private fun promptRestart() {
-        val result = Messages.showYesNoDialog(
-            message("settings.restart.message"),
-            message("settings.restart.title"),
-            message("settings.restart.now"),
-            message("settings.restart.later"),
-            Messages.getQuestionIcon()
-        )
-
-        if (result == Messages.YES) {
-            ApplicationManager.getApplication().restart()
-        }
-    }
 }

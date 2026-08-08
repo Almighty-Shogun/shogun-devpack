@@ -13,6 +13,9 @@
 
         <applicationService serviceImplementation="ms.shogun.devpack.settings.ShogunDevPackSettings"/>
 
+        <postStartupActivity implementation="ms.shogun.devpack.ai.codex.CodexSettingsChoiceProjectActivity"/>
+        <postStartupActivity implementation="ms.shogun.devpack.ai.claude.ClaudeSettingsChoiceProjectActivity"/>
+
         <applicationConfigurable
             id="ms.shogun.devpack.settings"
             instance="ms.shogun.devpack.settings.ShogunDevPackConfigurable"

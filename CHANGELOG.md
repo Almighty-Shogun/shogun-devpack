@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- Added application-level Codex and Claude startup defaults for session resume, permission mode, and additional arguments.
+- Added project-level Codex and Claude override settings with project-open prompts to choose default settings or configure per-project settings.
+
 ### Changed
 
 - Changed Codex and Claude terminal shortcuts so they focus a visible inactive terminal instead of closing it.

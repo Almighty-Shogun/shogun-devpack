@@ -28,6 +28,21 @@ class ShogunDevPackProjectSettings : PersistentStateComponent<ShogunDevPackProje
             settingsState.codexResumeProjectSession = value
         }
 
+    var codexUseApplicationSettings: Boolean
+        get() = settingsState.codexUseApplicationSettings ?: !settingsState.hasLegacyCodexProjectOverrides()
+        set(value) {
+            settingsState.codexUseApplicationSettings = value
+        }
+
+    val codexSettingsChoiceMade: Boolean
+        get() = settingsState.codexUseApplicationSettings != null || settingsState.hasLegacyCodexProjectOverrides()
+
+    var codexPermissionMode: String?
+        get() = settingsState.codexPermissionMode
+        set(value) {
+            settingsState.codexPermissionMode = value
+        }
+
     var codexAllowProjectWorkWithoutApproval: Boolean
         get() = settingsState.codexAllowProjectWorkWithoutApproval
         set(value) {
@@ -44,6 +59,21 @@ class ShogunDevPackProjectSettings : PersistentStateComponent<ShogunDevPackProje
         get() = settingsState.claudeResumeProjectSession
         set(value) {
             settingsState.claudeResumeProjectSession = value
+        }
+
+    var claudeUseApplicationSettings: Boolean
+        get() = settingsState.claudeUseApplicationSettings ?: !settingsState.hasLegacyClaudeProjectOverrides()
+        set(value) {
+            settingsState.claudeUseApplicationSettings = value
+        }
+
+    val claudeSettingsChoiceMade: Boolean
+        get() = settingsState.claudeUseApplicationSettings != null || settingsState.hasLegacyClaudeProjectOverrides()
+
+    var claudePermissionMode: String?
+        get() = settingsState.claudePermissionMode
+        set(value) {
+            settingsState.claudePermissionMode = value
         }
 
     var claudeAllowProjectWorkWithoutApproval: Boolean
@@ -67,10 +97,14 @@ class ShogunDevPackProjectSettings : PersistentStateComponent<ShogunDevPackProje
     /**
      * Serializable project settings values.
      *
+     * @property codexUseApplicationSettings Whether Codex should use application-level startup defaults.
      * @property codexResumeProjectSession Whether Codex should resume the latest session for the project directory.
+     * @property codexPermissionMode Optional project-level Codex permission mode.
      * @property codexAllowProjectWorkWithoutApproval Whether Codex should use workspace-write and on-request approvals.
      * @property codexAdditionalArguments Optional extra Codex CLI arguments for this project.
+     * @property claudeUseApplicationSettings Whether Claude should use application-level startup defaults.
      * @property claudeResumeProjectSession Whether Claude should continue the latest session for the project directory.
+     * @property claudePermissionMode Optional project-level Claude permission mode.
      * @property claudeAllowProjectWorkWithoutApproval Whether Claude should start in accept-edits permission mode.
      * @property claudeAdditionalArguments Optional extra Claude CLI arguments for this project.
      *
@@ -78,13 +112,41 @@ class ShogunDevPackProjectSettings : PersistentStateComponent<ShogunDevPackProje
      * @since 1.0.0
      */
     data class State(
+        var codexUseApplicationSettings: Boolean? = null,
         var codexResumeProjectSession: Boolean = true,
+        var codexPermissionMode: String? = null,
         var codexAllowProjectWorkWithoutApproval: Boolean = true,
         var codexAdditionalArguments: String? = null,
+        var claudeUseApplicationSettings: Boolean? = null,
         var claudeResumeProjectSession: Boolean = true,
+        var claudePermissionMode: String? = null,
         var claudeAllowProjectWorkWithoutApproval: Boolean = true,
         var claudeAdditionalArguments: String? = null
-    )
+    ) {
+        /**
+         * Checks whether legacy Codex project settings differ from their historical defaults.
+         *
+         * @return `true` when project-level Codex behavior should be preserved during migration.
+         *
+         * @author Almighty-Shogun
+         * @since Unreleased
+         */
+        fun hasLegacyCodexProjectOverrides(): Boolean = !codexResumeProjectSession
+            || !codexAllowProjectWorkWithoutApproval
+            || !codexAdditionalArguments.isNullOrBlank()
+
+        /**
+         * Checks whether legacy Claude project settings differ from their historical defaults.
+         *
+         * @return `true` when project-level Claude behavior should be preserved during migration.
+         *
+         * @author Almighty-Shogun
+         * @since Unreleased
+         */
+        fun hasLegacyClaudeProjectOverrides(): Boolean = !claudeResumeProjectSession
+            || !claudeAllowProjectWorkWithoutApproval
+            || !claudeAdditionalArguments.isNullOrBlank()
+    }
 
     companion object {
         /**
