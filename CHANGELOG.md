@@ -10,6 +10,7 @@
 ### Changed
 
 - Changed Codex and Claude terminal shortcuts so they focus a visible inactive terminal instead of closing it.
+- Changed Codex and Claude terminal toggles to restore the Project View when closing an active AI terminal that hid it.
 
 ## [1.3.0]
 
