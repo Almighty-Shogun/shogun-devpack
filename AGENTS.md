@@ -16,7 +16,6 @@ The plugin is configured through Gradle with the JetBrains IntelliJ Platform Gra
 - `src/main/resources/fileTemplates/internal`: bundled file templates, remapped by `processResources`.
 - `src/main/resources/themes` and `src/main/resources/colors`: bundled theme and editor color scheme.
 - `.github/workflows/release.yml`: GitHub release triggered build, artifact upload, and JetBrains Marketplace publishing.
-- `.agents/skills`: project-local agent skills for release and release notes workflows.
 
 ## Build And Verification
 
@@ -44,7 +43,6 @@ If Gradle needs to write under `~/.gradle` in a restricted sandbox, request appr
 - Preserve existing Kotlin style and package layout.
 - Keep edits scoped to the requested plugin area.
 - Use `apply_patch` for manual edits.
-- Do not use Codex skills unless the user specifically asks for a skill or explicitly asks for a workflow that requires one.
 - Do not revert unrelated local changes. This repo may have user changes in progress.
 - Prefer IntelliJ Platform stable APIs. Avoid deprecated or `@ApiStatus.Experimental` APIs unless the user explicitly accepts the tradeoff.
 - New Kotlin KDoc `@since` tags for unreleased code must use `Unreleased`. Existing released `@since` tags should keep the version they shipped in. The release workflow replaces `@since Unreleased` with the resolved release version after user approval.
@@ -68,16 +66,13 @@ When changing `src/main/kotlin/ms/shogun/devpack/codeShot/CodeFragment.kt`, veri
 
 Also ask the user to visually test at least one HTML/Vue selection and one TypeScript selection if local IDE automation is unavailable.
 
-## Release
+## Releasing
 
-Releases are stable semver tags such as `1.1.1`, not `v1.1.1`.
+User-level release skills should use these repository overrides.
 
-Creating a GitHub release triggers `.github/workflows/release.yml`, which:
-
-- Builds the plugin ZIP with `./gradlew buildPlugin -PpluginVersion=<tag>`.
-- Uploads `build/distributions/*` to the GitHub release.
-- Publishes to JetBrains Marketplace using repository secrets.
-
-Do not manually run `publishPlugin`, push release tags, create local version commits, or edit version files for a release unless the user specifically changes the release process.
-
-Do not use the project-local skills unless the user specifically asks for them.
+- Releases use stable semver tags such as `1.3.0`, not `v1.3.0`.
+- Publishing is CI-driven by `.github/workflows/release.yml`; CI builds the plugin with `./gradlew buildPlugin -PpluginVersion=<tag>`, uploads `build/distributions/*`, and publishes to JetBrains Marketplace.
+- Before releasing, replace release metadata markers: exact `@since Unreleased` markers under `src/main/kotlin` become `@since <version>`, and the first exact `## [Unreleased]` heading in `CHANGELOG.md` becomes `## [<version>]`; commit only those marker changes with `chore: prepare release metadata for <version>`.
+- Release metadata check: `./gradlew compileKotlin`.
+- Release checks: `./gradlew buildPlugin verifyPluginProjectConfiguration verifyPluginStructure`.
+- Release notes should prefer `CHANGELOG.md` entries for the resolved version or `[Unreleased]` when present, but still render the final release body with the user-level `release-notes` template.
