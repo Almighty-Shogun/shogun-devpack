@@ -3,7 +3,7 @@
     "dark": true,
     "author": "Shogun",
     "parentTheme": "Islands Dark",
-    "editorScheme": "Shogun's DevPack: Dark color scheme",
+    "editorScheme": "/colors/dark_color_scheme.xml",
     "colors": {
         "container-dialog-bg": "island-dark-editor-bg",
         "container-dialog-bg-inline": "island-dark-editor-bg",
