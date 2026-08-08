@@ -113,12 +113,7 @@ abstract class BaseFixedTemplateFileAction(
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun createPsiFile(
-        project: Project,
-        directory: PsiDirectory,
-        template: FileTemplate,
-        properties: Properties
-    ): PsiFile =
+    private fun createPsiFile(project: Project, directory: PsiDirectory, template: FileTemplate, properties: Properties): PsiFile =
         CreateFromTemplateDialog(project, directory, template, AttributesDefaults(fileName).withFixedName(true), properties)
             .create()
             .containingFile

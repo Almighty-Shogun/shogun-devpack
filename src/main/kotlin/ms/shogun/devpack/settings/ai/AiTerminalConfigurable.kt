@@ -24,6 +24,6 @@ class AiTerminalConfigurable : PlaceholderConfigurable(
         SettingsPageLink(
             text = message("settings.claude.display-name"),
             configurableClass = ClaudeConfigurable::class.java,
-        ),
+        )
     )
 )

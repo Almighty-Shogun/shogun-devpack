@@ -134,7 +134,5 @@ object CustomServerRequest {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun ByteArrayOutputStream.writeString(value: String) {
-        write(value.toByteArray(StandardCharsets.UTF_8))
-    }
+    private fun ByteArrayOutputStream.writeString(value: String) = write(value.toByteArray(StandardCharsets.UTF_8))
 }

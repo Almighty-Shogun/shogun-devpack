@@ -30,8 +30,7 @@ object CodeShotSecrets {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun freeimageHostApiKeyAsync(callback: (String?) -> Unit) =
-        CredentialStoreSecrets.secretAsync(FREEIMAGE_HOST_API_KEY, callback)
+    fun freeimageHostApiKeyAsync(callback: (String?) -> Unit) = CredentialStoreSecrets.secretAsync(FREEIMAGE_HOST_API_KEY, callback)
 
     /**
      * Stores or clears the Freeimage.host API key asynchronously.
@@ -41,8 +40,7 @@ object CodeShotSecrets {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun setFreeimageHostApiKeyAsync(value: String?) =
-        CredentialStoreSecrets.setSecretAsync(FREEIMAGE_HOST_API_KEY, value)
+    fun setFreeimageHostApiKeyAsync(value: String?) = CredentialStoreSecrets.setSecretAsync(FREEIMAGE_HOST_API_KEY, value)
 
     /**
      * Returns the configured ImgBB API key.

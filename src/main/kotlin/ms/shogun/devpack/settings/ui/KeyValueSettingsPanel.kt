@@ -79,14 +79,13 @@ class KeyValueSettingsPanel(keyColumnName: String, valueColumnName: String) : JP
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun serializedValue(): String? =
-        entries()
-            .takeIf { value ->
-                value.isNotEmpty()
-            }
-            ?.joinToString("\n") { (key, value) ->
-                "$key=$value"
-            }
+    fun serializedValue(): String? = entries()
+        .takeIf { value ->
+            value.isNotEmpty()
+        }
+        ?.joinToString("\n") { (key, value) ->
+            "$key=$value"
+        }
 
     /**
      * Returns all complete key/value rows.
@@ -96,18 +95,16 @@ class KeyValueSettingsPanel(keyColumnName: String, valueColumnName: String) : JP
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun entries(): List<Pair<String, String>> =
-        (0 until tableModel.rowCount)
-            .mapNotNull { row ->
-                val key = tableModel.getValueAt(row, KEY_COLUMN)?.toString()?.trim().orEmpty()
-                val value = tableModel.getValueAt(row, VALUE_COLUMN)?.toString()?.trim().orEmpty()
+    private fun entries(): List<Pair<String, String>> = (0 until tableModel.rowCount).mapNotNull { row ->
+        val key = tableModel.getValueAt(row, KEY_COLUMN)?.toString()?.trim().orEmpty()
+        val value = tableModel.getValueAt(row, VALUE_COLUMN)?.toString()?.trim().orEmpty()
 
-                if (key.isBlank() || value.isBlank()) {
-                    null
-                } else {
-                    key to value
-                }
-            }
+        if (key.isBlank() || value.isBlank()) {
+            null
+        } else {
+            key to value
+        }
+    }
 
     /**
      * Adds a new editable row.
@@ -168,26 +165,25 @@ class KeyValueSettingsPanel(keyColumnName: String, valueColumnName: String) : JP
          * @author Almighty-Shogun
          * @since 1.0.0
          */
-        fun parse(value: String?): List<Pair<String, String>> =
-            value
-                .orEmpty()
-                .lineSequence()
-                .map { line ->
-                    line.trim()
-                }
-                .filter { line ->
-                    line.isNotBlank() && !line.startsWith("#")
-                }
-                .mapNotNull { line ->
-                    val separatorIndex = separatorIndex(line)
+        fun parse(value: String?): List<Pair<String, String>> = value
+            .orEmpty()
+            .lineSequence()
+            .map { line ->
+                line.trim()
+            }
+            .filter { line ->
+                line.isNotBlank() && !line.startsWith("#")
+            }
+            .mapNotNull { line ->
+                val separatorIndex = separatorIndex(line)
 
-                    if (separatorIndex <= 0) {
-                        null
-                    } else {
-                        line.substring(0, separatorIndex).trim() to line.substring(separatorIndex + 1).trim()
-                    }
+                if (separatorIndex <= 0) {
+                    null
+                } else {
+                    line.substring(0, separatorIndex).trim() to line.substring(separatorIndex + 1).trim()
                 }
-                .toList()
+            }
+            .toList()
 
         /**
          * Finds the first supported key/value separator.

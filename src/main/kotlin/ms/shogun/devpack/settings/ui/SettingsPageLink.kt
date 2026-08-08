@@ -11,7 +11,4 @@ import com.intellij.openapi.options.SearchableConfigurable
  * @author Almighty-Shogun
  * @since 1.0.0
  */
-data class SettingsPageLink(
-    val text: String,
-    val configurableClass: Class<out SearchableConfigurable>
-)
+data class SettingsPageLink(val text: String, val configurableClass: Class<out SearchableConfigurable>)

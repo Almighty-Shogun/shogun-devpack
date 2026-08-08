@@ -72,12 +72,9 @@ abstract class BaseCustomServerConfigurable(
         }
     }
 
-    override fun isModified(): Boolean =
-        currentState() != readState()
+    override fun isModified(): Boolean = currentState() != readState()
 
-    override fun apply() {
-        writeState(currentState())
-    }
+    override fun apply() = writeState(currentState())
 
     override fun reset() {
         val state = readState()
@@ -109,16 +106,15 @@ abstract class BaseCustomServerConfigurable(
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun currentState(): CustomServerSettingsState =
-        CustomServerSettingsState(
-            method = selectedMethod().name,
-            url = SettingsUi.normalizedText(requestUrlTextField),
-            requestBody = requestBodyTable?.serializedValue(),
-            urlParameters = urlParametersTable?.serializedValue(),
-            requestHeaders = requestHeadersTable?.serializedValue(),
-            fileFormName = SettingsUi.nonBlankText(fileFormNameTextField, DEFAULT_FILE_FORM_NAME),
-            urlTemplate = SettingsUi.nonBlankText(urlTemplateTextField, DEFAULT_URL_TEMPLATE),
-        )
+    private fun currentState(): CustomServerSettingsState = CustomServerSettingsState(
+        method = selectedMethod().name,
+        url = SettingsUi.normalizedText(requestUrlTextField),
+        requestBody = requestBodyTable?.serializedValue(),
+        urlParameters = urlParametersTable?.serializedValue(),
+        requestHeaders = requestHeadersTable?.serializedValue(),
+        fileFormName = SettingsUi.nonBlankText(fileFormNameTextField, DEFAULT_FILE_FORM_NAME),
+        urlTemplate = SettingsUi.nonBlankText(urlTemplateTextField, DEFAULT_URL_TEMPLATE),
+    )
 
     /**
      * Returns the selected HTTP method.
@@ -128,8 +124,7 @@ abstract class BaseCustomServerConfigurable(
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun selectedMethod(): HttpMethod =
-        methodComboBox?.selectedItem as? HttpMethod ?: HttpMethod.POST
+    private fun selectedMethod(): HttpMethod = methodComboBox?.selectedItem as? HttpMethod ?: HttpMethod.POST
 
     /**
      * Creates the HTTP method and request URL row.
@@ -139,17 +134,16 @@ abstract class BaseCustomServerConfigurable(
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun requestTargetPanel(): JPanel =
-        JPanel(GridBagLayout()).apply {
-            add(SettingsUi.label(texts.method), targetLabelConstraints(column = 0))
-            add(SettingsUi.label(texts.requestUrl), targetLabelConstraints(column = 1, leftInset = 12))
-            add(SettingsUi.label(texts.fileFormName), targetLabelConstraints(column = 2, leftInset = 12))
-            add(requireNotNull(methodComboBox), targetFieldConstraints(column = 0, weight = 0.0))
-            add(requireNotNull(requestUrlTextField), targetFieldConstraints(column = 1, weight = 1.0, leftInset = 12))
-            add(requireNotNull(fileFormNameTextField), targetFieldConstraints(column = 2, weight = 0.0, leftInset = 12))
-            add(SettingsUi.description(texts.requestUrlDescription), targetDescriptionConstraints(column = 1))
-            add(SettingsUi.description(texts.fileFormNameDescription), targetDescriptionConstraints(column = 2))
-        }
+    private fun requestTargetPanel(): JPanel = JPanel(GridBagLayout()).apply {
+        add(SettingsUi.label(texts.method), targetLabelConstraints(column = 0))
+        add(SettingsUi.label(texts.requestUrl), targetLabelConstraints(column = 1, leftInset = 12))
+        add(SettingsUi.label(texts.fileFormName), targetLabelConstraints(column = 2, leftInset = 12))
+        add(requireNotNull(methodComboBox), targetFieldConstraints(column = 0, weight = 0.0))
+        add(requireNotNull(requestUrlTextField), targetFieldConstraints(column = 1, weight = 1.0, leftInset = 12))
+        add(requireNotNull(fileFormNameTextField), targetFieldConstraints(column = 2, weight = 0.0, leftInset = 12))
+        add(SettingsUi.description(texts.requestUrlDescription), targetDescriptionConstraints(column = 1))
+        add(SettingsUi.description(texts.fileFormNameDescription), targetDescriptionConstraints(column = 2))
+    }
 
     /**
      * Creates a key/value table for request settings.
@@ -159,11 +153,10 @@ abstract class BaseCustomServerConfigurable(
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun keyValueTable(): KeyValueSettingsPanel =
-        KeyValueSettingsPanel(
-            keyColumnName = texts.key,
-            valueColumnName = texts.value,
-        )
+    private fun keyValueTable(): KeyValueSettingsPanel = KeyValueSettingsPanel(
+        keyColumnName = texts.key,
+        valueColumnName = texts.value,
+    )
 
     /**
      * Creates tabs for optional request key/value settings.
@@ -173,30 +166,29 @@ abstract class BaseCustomServerConfigurable(
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun requestSettingsTabs(): JBTabbedPane =
-        JBTabbedPane().apply {
-            addTab(
-                texts.urlParameters,
-                tabPanel(
-                    texts.urlParametersDescription,
-                    requireNotNull(urlParametersTable),
-                ),
-            )
-            addTab(
-                texts.requestHeaders,
-                tabPanel(
-                    texts.requestHeadersDescription,
-                    requireNotNull(requestHeadersTable),
-                ),
-            )
-            addTab(
-                texts.requestBody,
-                tabPanel(
-                    texts.requestBodyDescription,
-                    requireNotNull(requestBodyTable),
-                ),
-            )
-        }
+    private fun requestSettingsTabs(): JBTabbedPane = JBTabbedPane().apply {
+        addTab(
+            texts.urlParameters,
+            tabPanel(
+                texts.urlParametersDescription,
+                requireNotNull(urlParametersTable),
+            ),
+        )
+        addTab(
+            texts.requestHeaders,
+            tabPanel(
+                texts.requestHeadersDescription,
+                requireNotNull(requestHeadersTable),
+            ),
+        )
+        addTab(
+            texts.requestBody,
+            tabPanel(
+                texts.requestBodyDescription,
+                requireNotNull(requestBodyTable),
+            ),
+        )
+    }
 
     /**
      * Creates a tab containing a description and editable key/value table.
@@ -243,15 +235,14 @@ abstract class BaseCustomServerConfigurable(
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun targetFieldConstraints(column: Int, weight: Double, leftInset: Int = 0): GridBagConstraints =
-        SettingsUi.cellConstraints(
-            row = 1,
-            column = column,
-            weight = weight,
-            topInset = 4,
-            leftInset = leftInset,
-            fill = GridBagConstraints.HORIZONTAL
-        )
+    private fun targetFieldConstraints(column: Int, weight: Double, leftInset: Int = 0): GridBagConstraints = SettingsUi.cellConstraints(
+        row = 1,
+        column = column,
+        weight = weight,
+        topInset = 4,
+        leftInset = leftInset,
+        fill = GridBagConstraints.HORIZONTAL
+    )
 
     /**
      * Builds constraints for descriptions inside the request target row.
@@ -262,15 +253,14 @@ abstract class BaseCustomServerConfigurable(
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun targetDescriptionConstraints(column: Int): GridBagConstraints =
-        SettingsUi.cellConstraints(
-            row = 2,
-            column = column,
-            weight = if (column == 1) 1.0 else 0.0,
-            topInset = 2,
-            leftInset = 12,
-            fill = GridBagConstraints.HORIZONTAL
-        )
+    private fun targetDescriptionConstraints(column: Int): GridBagConstraints = SettingsUi.cellConstraints(
+        row = 2,
+        column = column,
+        weight = if (column == 1) 1.0 else 0.0,
+        topInset = 2,
+        leftInset = 12,
+        fill = GridBagConstraints.HORIZONTAL
+    )
 
     companion object {
         private const val DEFAULT_FILE_FORM_NAME = "file"

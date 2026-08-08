@@ -11,5 +11,5 @@ import ms.shogun.devpack.files.BaseFixedTemplateFileAction
 class GitKeepFileAction : BaseFixedTemplateFileAction(
     actionTextKey = "template.kind.gitkeep",
     templateName = "Git Keep",
-    fileName = ".gitkeep",
+    fileName = ".gitkeep"
 )

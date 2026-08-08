@@ -74,10 +74,9 @@ internal object AiTerminalEscapeKeyForwarder {
         component: Component,
         focusManager: KeyboardFocusManager,
         activeSession: () -> ShellTerminalWidget?
-    ): Boolean =
-        event.isPlainEscapePress() &&
-            activeSession() === widget &&
-            focusManager.hasFocusInside(component)
+    ): Boolean = event.isPlainEscapePress()
+        && activeSession() === widget
+        && focusManager.hasFocusInside(component)
 
     /**
      * Checks whether focus is currently inside the terminal component hierarchy.
@@ -103,11 +102,10 @@ internal object AiTerminalEscapeKeyForwarder {
      * @author Almighty-Shogun
      * @since 1.2.1
      */
-    private fun KeyEvent.isPlainEscapePress(): Boolean =
-        id == KeyEvent.KEY_PRESSED &&
-            keyCode == KeyEvent.VK_ESCAPE &&
-            modifiersEx == 0 &&
-            !isConsumed
+    private fun KeyEvent.isPlainEscapePress(): Boolean = id == KeyEvent.KEY_PRESSED
+        && keyCode == KeyEvent.VK_ESCAPE
+        && modifiersEx == 0
+        && !isConsumed
 
     /**
      * Writes a raw Escape character to the terminal process outside the key event dispatch path.
@@ -117,13 +115,11 @@ internal object AiTerminalEscapeKeyForwarder {
      * @author Almighty-Shogun
      * @since 1.2.1
      */
-    private fun sendEscape(widget: ShellTerminalWidget) {
-        ApplicationManager.getApplication().executeOnPooledThread {
-            runCatching {
-                widget.executeWithTtyConnector { ttyConnector ->
-                    if (ttyConnector.isConnected) {
-                        ttyConnector.write(ESCAPE_CHARACTER)
-                    }
+    private fun sendEscape(widget: ShellTerminalWidget) = ApplicationManager.getApplication().executeOnPooledThread {
+        runCatching {
+            widget.executeWithTtyConnector { ttyConnector ->
+                if (ttyConnector.isConnected) {
+                    ttyConnector.write(ESCAPE_CHARACTER)
                 }
             }
         }

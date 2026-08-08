@@ -32,7 +32,7 @@ class VueFileAction : BaseTemplateFileAction(
         TemplateKind(message("template.kind.vue-component"), PluginIcons.vue, "Vue Component"),
         TemplateKind(message("template.kind.vue-component-bundle"), PluginIcons.vue, "Vue Component Bundle"),
         TemplateKind(message("template.kind.vue-store"), PluginIcons.typescript, "Vue Store"),
-        TemplateKind(message("template.kind.vue-composable"), PluginIcons.typescript, "Vue Composable"),
+        TemplateKind(message("template.kind.vue-composable"), PluginIcons.typescript, "Vue Composable")
     )
 
     override fun createFromTemplate(
@@ -40,14 +40,10 @@ class VueFileAction : BaseTemplateFileAction(
         directory: PsiDirectory,
         template: FileTemplate,
         requestedName: String
-    ): PsiFile? {
-        val templateName = template.logicalName()
-
-        return when (templateName) {
-            "Vue Component Bundle" -> createComponentBundle(project, directory, template, requestedName)
-            "Vue Component", "Vue Store", "Vue Composable" -> createSingleFile(project, directory, template, templateName, requestedName)
-            else -> null
-        }
+    ): PsiFile? = when (val templateName = template.logicalName()) {
+        "Vue Component Bundle" -> createComponentBundle(project, directory, template, requestedName)
+        "Vue Component", "Vue Store", "Vue Composable" -> createSingleFile(project, directory, template, templateName, requestedName)
+        else -> null
     }
 
     /**
@@ -172,6 +168,7 @@ class VueFileAction : BaseTemplateFileAction(
      * @author Almighty-Shogun
      * @since 1.0.0
      */
+    @Suppress("UsePropertyAccessSyntax")
     private fun upsertIndexExport(
         project: Project,
         directory: PsiDirectory,
@@ -216,12 +213,11 @@ class VueFileAction : BaseTemplateFileAction(
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun vueFileName(templateName: String, requestedName: String): String =
-        when (templateName) {
-            "Vue Composable" -> "use${vueBaseName(requestedName)}"
-            "Vue Store" -> "use${vueBaseName(requestedName)}Store"
-            else -> requestedName
-        }
+    private fun vueFileName(templateName: String, requestedName: String): String = when (templateName) {
+        "Vue Composable" -> "use${vueBaseName(requestedName)}"
+        "Vue Store" -> "use${vueBaseName(requestedName)}Store"
+        else -> requestedName
+    }
 
     /**
      * Builds Vue template properties, including composable function and return type names.
@@ -256,6 +252,7 @@ class VueFileAction : BaseTemplateFileAction(
      */
     private fun vueBaseName(requestedName: String): String {
         val pascalName = toPascalCase(requestedName)
+
         val withoutUse = if (pascalName.length > 3 && pascalName.startsWith("Use") && pascalName[3].isUpperCase()) {
             pascalName.removePrefix("Use")
         } else {

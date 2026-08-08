@@ -48,10 +48,10 @@ class CodeShotAction : AnAction() {
         val picture = CodeScreenshotRenderer.render(fragment)
 
         when (CodeShotOutputTarget.from(ShogunDevPackSettings.instance.codeShotOutputTarget)) {
-            CodeShotOutputTarget.CLIPBOARD -> copyImageToClipboard(project, picture)
-            CodeShotOutputTarget.FREEIMAGE_HOST -> uploadToFreeimageHost(project, picture)
             CodeShotOutputTarget.IMGBB -> uploadToImgBb(project, picture)
+            CodeShotOutputTarget.CLIPBOARD -> copyImageToClipboard(project, picture)
             CodeShotOutputTarget.CUSTOM_SERVER -> uploadToCustomServer(project, picture)
+            CodeShotOutputTarget.FREEIMAGE_HOST -> uploadToFreeimageHost(project, picture)
         }
     }
 
@@ -80,6 +80,7 @@ class CodeShotAction : AnAction() {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
+    @Suppress("UsePropertyAccessSyntax")
     private fun copyImageToClipboard(project: Project, picture: BufferedImage) {
         CopyPasteManager.getInstance().setContents(ImageTransferable(picture))
         notifications.info(project, message("code-shot.notification.success"))
@@ -94,16 +95,14 @@ class CodeShotAction : AnAction() {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun uploadToFreeimageHost(project: Project, picture: BufferedImage) {
-        uploadImage(
-            project = project,
-            picture = picture,
-            progressMessage = message("code-shot.progress.freeimage-host"),
-            successMessageKey = "code-shot.notification.freeimage-host.success",
-            failureMessageKey = "code-shot.notification.freeimage-host.failure",
-            uploader = FreeimageHostUploader::upload
-        )
-    }
+    private fun uploadToFreeimageHost(project: Project, picture: BufferedImage) = uploadImage(
+        project = project,
+        picture = picture,
+        progressMessage = message("code-shot.progress.freeimage-host"),
+        successMessageKey = "code-shot.notification.freeimage-host.success",
+        failureMessageKey = "code-shot.notification.freeimage-host.failure",
+        uploader = FreeimageHostUploader::upload
+    )
 
     /**
      * Uploads the rendered screenshot to ImgBB.
@@ -114,16 +113,14 @@ class CodeShotAction : AnAction() {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun uploadToImgBb(project: Project, picture: BufferedImage) {
-        uploadImage(
-            project = project,
-            picture = picture,
-            progressMessage = message("code-shot.progress.imgbb"),
-            successMessageKey = "code-shot.notification.imgbb.success",
-            failureMessageKey = "code-shot.notification.imgbb.failure",
-            uploader = ImgBbUploader::upload
-        )
-    }
+    private fun uploadToImgBb(project: Project, picture: BufferedImage) = uploadImage(
+        project = project,
+        picture = picture,
+        progressMessage = message("code-shot.progress.imgbb"),
+        successMessageKey = "code-shot.notification.imgbb.success",
+        failureMessageKey = "code-shot.notification.imgbb.failure",
+        uploader = ImgBbUploader::upload
+    )
 
     /**
      * Uploads the rendered screenshot to the configured custom server.
@@ -134,16 +131,14 @@ class CodeShotAction : AnAction() {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun uploadToCustomServer(project: Project, picture: BufferedImage) {
-        uploadImage(
-            project = project,
-            picture = picture,
-            progressMessage = message("code-shot.progress.custom-server"),
-            successMessageKey = "code-shot.notification.custom-server.success",
-            failureMessageKey = "code-shot.notification.custom-server.failure",
-            uploader = CodeShotCustomServerUploader::upload
-        )
-    }
+    private fun uploadToCustomServer(project: Project, picture: BufferedImage) = uploadImage(
+        project = project,
+        picture = picture,
+        progressMessage = message("code-shot.progress.custom-server"),
+        successMessageKey = "code-shot.notification.custom-server.success",
+        failureMessageKey = "code-shot.notification.custom-server.failure",
+        uploader = CodeShotCustomServerUploader::upload
+    )
 
     /**
      * Runs a screenshot upload on a background thread and copies the returned URL.
@@ -158,6 +153,7 @@ class CodeShotAction : AnAction() {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
+    @Suppress("UsePropertyAccessSyntax")
     private fun uploadImage(
         project: Project,
         picture: BufferedImage,

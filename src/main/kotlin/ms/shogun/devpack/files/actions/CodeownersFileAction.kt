@@ -9,7 +9,7 @@ import ms.shogun.devpack.files.BaseFixedTemplateFileAction
  * @since 1.0.0
  */
 class CodeownersFileAction : BaseFixedTemplateFileAction(
-    actionTextKey = "template.kind.codeowners",
-    templateName = "CODEOWNERS",
-    fileName = "CODEOWNERS",
+    "template.kind.codeowners",
+    "CODEOWNERS",
+    "CODEOWNERS"
 )

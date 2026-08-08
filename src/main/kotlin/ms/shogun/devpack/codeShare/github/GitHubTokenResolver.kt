@@ -19,10 +19,9 @@ class GitHubTokenResolver(private val configuredToken: String?) {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun resolve(): String? =
-        configuredToken?.takeIf { token ->
-            token.isNotBlank()
-        } ?: environmentToken() ?: githubCliToken()
+    fun resolve(): String? = configuredToken?.takeIf { token ->
+        token.isNotBlank()
+    } ?: environmentToken() ?: githubCliToken()
 
     /**
      * Reads GitHub token environment variables inherited by the IDE process.
@@ -32,12 +31,11 @@ class GitHubTokenResolver(private val configuredToken: String?) {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun environmentToken(): String? =
-        GITHUB_TOKEN_ENVIRONMENT_VARIABLES.firstNotNullOfOrNull { variable ->
-            System.getenv(variable)?.takeIf { token ->
-                token.isNotBlank()
-            }
+    private fun environmentToken(): String? = GITHUB_TOKEN_ENVIRONMENT_VARIABLES.firstNotNullOfOrNull { variable ->
+        System.getenv(variable)?.takeIf { token ->
+            token.isNotBlank()
         }
+    }
 
     /**
      * Reads the active GitHub CLI token when the user is logged in locally.
@@ -47,29 +45,28 @@ class GitHubTokenResolver(private val configuredToken: String?) {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun githubCliToken(): String? =
-        runCatching {
-            val process = ProcessBuilder("gh", "auth", "token")
-                .redirectErrorStream(true)
-                .start()
+    private fun githubCliToken(): String? = runCatching {
+        val process = ProcessBuilder("gh", "auth", "token")
+            .redirectErrorStream(true)
+            .start()
 
-            if (!process.waitFor(5, TimeUnit.SECONDS)) {
-                process.destroyForcibly()
-                return null
+        if (!process.waitFor(5, TimeUnit.SECONDS)) {
+            process.destroyForcibly()
+            return null
+        }
+
+        if (process.exitValue() != 0) {
+            return null
+        }
+
+        process.inputStream
+            .bufferedReader()
+            .readText()
+            .trim()
+            .takeIf { token ->
+                token.isNotBlank()
             }
-
-            if (process.exitValue() != 0) {
-                return null
-            }
-
-            process.inputStream
-                .bufferedReader()
-                .readText()
-                .trim()
-                .takeIf { token ->
-                    token.isNotBlank()
-                }
-        }.getOrNull()
+    }.getOrNull()
 
     companion object {
         private val GITHUB_TOKEN_ENVIRONMENT_VARIABLES = listOf("GH_TOKEN", "GITHUB_TOKEN")

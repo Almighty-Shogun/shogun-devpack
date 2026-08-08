@@ -13,9 +13,9 @@ import ms.shogun.devpack.files.BaseTemplateFileAction
  */
 class MarkdownFileAction : BaseTemplateFileAction(
     actionName = message("file.action.markdown.name"),
-    dialogTitle = message("file.action.markdown.dialog"),
+    dialogTitle = message("file.action.markdown.dialog")
 ) {
     override val templateKinds = listOf(
-        TemplateKind(message("template.kind.markdown"), PluginIcons.markdown, "Markdown"),
+        TemplateKind(message("template.kind.markdown"), PluginIcons.markdown, "Markdown")
     )
 }

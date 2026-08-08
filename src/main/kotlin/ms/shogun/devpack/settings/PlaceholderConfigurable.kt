@@ -34,18 +34,17 @@ abstract class PlaceholderConfigurable(
 
     override fun getDisplayName(): String = displayName
 
-    override fun createComponent(): JComponent =
-        JPanel(GridBagLayout()).apply {
-            border = JBUI.Borders.emptyTop(8)
+    override fun createComponent(): JComponent = JPanel(GridBagLayout()).apply {
+        border = JBUI.Borders.emptyTop(8)
 
-            add(SettingsUi.description(description), SettingsUi.fullWidthConstraints(row = 0))
+        add(SettingsUi.description(description), SettingsUi.fullWidthConstraints(row = 0))
 
-            links.forEachIndexed { index, link ->
-                add(settingsPageLink(link), SettingsUi.fullWidthConstraints(row = index + 1, topInset = if (index == 0) 12 else 4))
-            }
-
-            add(JPanel(), SettingsUi.fillerConstraints())
+        links.forEachIndexed { index, link ->
+            add(settingsPageLink(link), SettingsUi.fullWidthConstraints(row = index + 1, topInset = if (index == 0) 12 else 4))
         }
+
+        add(JPanel(), SettingsUi.fillerConstraints())
+    }
 
     override fun isModified(): Boolean = false
 
@@ -65,8 +64,7 @@ abstract class PlaceholderConfigurable(
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun settingsPageLink(link: SettingsPageLink): ActionLink =
-        ActionLink(link.text) {
-            ShowSettingsUtil.getInstance().showSettingsDialog(null, link.configurableClass)
-        }
+    private fun settingsPageLink(link: SettingsPageLink): ActionLink = ActionLink(link.text) {
+        ShowSettingsUtil.getInstance().showSettingsDialog(null, link.configurableClass)
+    }
 }

@@ -20,8 +20,7 @@ object FileNameValidator : InputValidatorEx {
     override fun checkInput(inputString: String?): Boolean {
         val name = inputString.orEmpty()
 
-        return name.isNotBlank() &&
-            name.split('/').all(::isValidPathSegment)
+        return name.isNotBlank() && name.split('/').all(::isValidPathSegment)
     }
 
     /**
@@ -34,11 +33,10 @@ object FileNameValidator : InputValidatorEx {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun isValidPathSegment(segment: String): Boolean =
-        segment.isNotBlank() &&
-            segment != "." &&
-            segment != ".." &&
-            segment.none { it.isISOControl() || it in INVALID_FILE_NAME_CHARACTERS } &&
-            !segment.endsWith('.') &&
-            !segment.endsWith(' ')
+    private fun isValidPathSegment(segment: String): Boolean = segment.isNotBlank()
+        && segment != "."
+        && segment != ".."
+        && segment.none { it.isISOControl() || it in INVALID_FILE_NAME_CHARACTERS }
+        && !segment.endsWith('.')
+        && !segment.endsWith(' ')
 }

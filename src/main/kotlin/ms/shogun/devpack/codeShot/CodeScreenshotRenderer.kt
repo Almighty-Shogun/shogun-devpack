@@ -87,8 +87,7 @@ object CodeScreenshotRenderer {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun getRenderScale(component: Component): Float =
-        JBUIScale.sysScale(component).coerceAtLeast(MINIMUM_RENDER_SCALE)
+    fun getRenderScale(component: Component): Float = JBUIScale.sysScale(component).coerceAtLeast(MINIMUM_RENDER_SCALE)
 
     private const val MINIMUM_RENDER_SCALE = 2.0f
 }

@@ -28,11 +28,7 @@ import com.intellij.openapi.editor.ex.util.EditorUIUtil
  * @author Almighty-Shogun
  * @since 1.0.0
  */
-class CodeFragment private constructor(
-    private val editor: EditorEx,
-    private val startOffset: Int,
-    private val endOffset: Int,
-) : JPanel() {
+class CodeFragment private constructor(private val editor: EditorEx, private val startOffset: Int, private val endOffset: Int) : JPanel() {
     init {
         this.editor.isPurePaintingMode = true
 

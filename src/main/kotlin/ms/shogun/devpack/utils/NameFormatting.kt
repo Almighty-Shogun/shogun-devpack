@@ -10,12 +10,11 @@ package ms.shogun.devpack.utils
  * @author Almighty-Shogun
  * @since 1.0.0
  */
-fun toKebabCase(value: String): String =
-    value.replace(Regex("([a-z0-9])([A-Z])"), "$1-$2")
-        .replace(Regex("([A-Z]+)([A-Z][a-z])"), "$1-$2")
-        .replace(Regex("[^A-Za-z0-9]+"), "-")
-        .trim('-')
-        .lowercase()
+fun toKebabCase(value: String): String = value.replace(Regex("([a-z0-9])([A-Z])"), "$1-$2")
+    .replace(Regex("([A-Z]+)([A-Z][a-z])"), "$1-$2")
+    .replace(Regex("[^A-Za-z0-9]+"), "-")
+    .trim('-')
+    .lowercase()
 
 /**
  * Converts display, file, or identifier names into PascalCase identifiers.
@@ -27,16 +26,15 @@ fun toKebabCase(value: String): String =
  * @author Almighty-Shogun
  * @since 1.0.0
  */
-fun toPascalCase(value: String): String =
-    value.replace(Regex("([a-z0-9])([A-Z])"), "$1 $2")
-        .replace(Regex("[^A-Za-z0-9]+"), " ")
-        .trim()
-        .split(Regex("\\s+"))
-        .filter { part ->
-            part.isNotBlank()
+fun toPascalCase(value: String): String = value.replace(Regex("([a-z0-9])([A-Z])"), "$1 $2")
+    .replace(Regex("[^A-Za-z0-9]+"), " ")
+    .trim()
+    .split(Regex("\\s+"))
+    .filter { part ->
+        part.isNotBlank()
+    }
+    .joinToString("") { part ->
+        part.replaceFirstChar { character ->
+            character.uppercase()
         }
-        .joinToString("") { part ->
-            part.replaceFirstChar { character ->
-                character.uppercase()
-            }
-        }
+    }

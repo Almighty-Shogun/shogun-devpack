@@ -28,9 +28,8 @@ enum class CodeShareUploaderType(private val labelKey: String) {
          * @author Almighty-Shogun
          * @since 1.0.0
          */
-        fun from(value: String?): CodeShareUploaderType =
-            entries.firstOrNull { uploaderType ->
-                uploaderType.name == value
-            } ?: GITHUB_GIST
+        fun from(value: String?): CodeShareUploaderType = entries.firstOrNull { uploaderType ->
+            uploaderType.name == value
+        } ?: GITHUB_GIST
     }
 }

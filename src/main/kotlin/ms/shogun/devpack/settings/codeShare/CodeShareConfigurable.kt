@@ -48,11 +48,9 @@ class CodeShareConfigurable : SearchableConfigurable {
         ShogunDevPackSettings.instance.codeShareUploader = selectedCodeShareUploader().name
     }
 
-    override fun reset() {
-        codeShareUploaderComboBox?.selectedItem = CodeShareUploaderType.from(
-            ShogunDevPackSettings.instance.codeShareUploader
-        )
-    }
+    override fun reset() = codeShareUploaderComboBox?.selectedItem = CodeShareUploaderType.from(
+        ShogunDevPackSettings.instance.codeShareUploader
+    )
 
     override fun disposeUIResources() {
         codeShareUploaderComboBox = null

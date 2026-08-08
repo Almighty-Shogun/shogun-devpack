@@ -13,9 +13,9 @@ import ms.shogun.devpack.files.BaseTemplateFileAction
  */
 class JsonFileAction : BaseTemplateFileAction(
     actionName = message("file.action.json.name"),
-    dialogTitle = message("file.action.json.dialog"),
+    dialogTitle = message("file.action.json.dialog")
 ) {
     override val templateKinds = listOf(
-        TemplateKind(message("template.kind.json"), PluginIcons.json, "JSON"),
+        TemplateKind(message("template.kind.json"), PluginIcons.json, "JSON")
     )
 }
