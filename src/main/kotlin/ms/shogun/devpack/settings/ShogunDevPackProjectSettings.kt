@@ -129,7 +129,7 @@ class ShogunDevPackProjectSettings : PersistentStateComponent<ShogunDevPackProje
          * @return `true` when project-level Codex behavior should be preserved during migration.
          *
          * @author Almighty-Shogun
-         * @since Unreleased
+         * @since 1.4.0
          */
         fun hasLegacyCodexProjectOverrides(): Boolean = !codexResumeProjectSession
             || !codexAllowProjectWorkWithoutApproval
@@ -141,7 +141,7 @@ class ShogunDevPackProjectSettings : PersistentStateComponent<ShogunDevPackProje
          * @return `true` when project-level Claude behavior should be preserved during migration.
          *
          * @author Almighty-Shogun
-         * @since Unreleased
+         * @since 1.4.0
          */
         fun hasLegacyClaudeProjectOverrides(): Boolean = !claudeResumeProjectSession
             || !claudeAllowProjectWorkWithoutApproval

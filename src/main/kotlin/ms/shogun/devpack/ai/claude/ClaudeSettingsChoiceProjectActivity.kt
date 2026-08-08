@@ -17,7 +17,7 @@ import ms.shogun.devpack.settings.ai.claude.ClaudeProjectConfigurable
  * Prompts projects to choose Claude application defaults or project-level overrides.
  *
  * @author Almighty-Shogun
- * @since Unreleased
+ * @since 1.4.0
  */
 class ClaudeSettingsChoiceProjectActivity : ProjectActivity {
     override suspend fun execute(project: Project) {

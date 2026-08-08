@@ -45,7 +45,7 @@ object ProjectViewToolWindow {
      * @return `true` when the Project View was hidden and shown.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.0
      */
     fun showIfHidden(project: Project): Boolean {
         val toolWindow = ToolWindowManager

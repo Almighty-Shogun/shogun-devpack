@@ -162,7 +162,7 @@ object SettingsUi {
      * @return Browse-capable text field used for executable paths.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.0
      */
     fun executablePathTextField(title: String, description: String): TextFieldWithBrowseButton = TextFieldWithBrowseButton().apply {
         addBrowseFolderListener(
@@ -182,7 +182,7 @@ object SettingsUi {
      * @return Trimmed path, or `null` when blank.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.0
      */
     fun normalizedPath(textField: TextFieldWithBrowseButton?): String? = textField
         ?.text
@@ -197,7 +197,7 @@ object SettingsUi {
      * Asks the user whether the IDE should restart after changing tool window registration settings.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.0
      */
     fun promptRestart() {
         val result = Messages.showYesNoDialog(

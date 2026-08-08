@@ -137,7 +137,7 @@ class CodexConfigurable : SearchableConfigurable {
      * @return Selected permission mode, or workspace-write when unset.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.0
      */
     private fun selectedPermissionMode(): CodexPermissionMode =
         permissionModeComboBox?.selectedItem as? CodexPermissionMode ?: CodexPermissionMode.WORKSPACE_WRITE

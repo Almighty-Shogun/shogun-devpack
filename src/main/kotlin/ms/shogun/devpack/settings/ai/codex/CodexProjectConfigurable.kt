@@ -104,7 +104,7 @@ class CodexProjectConfigurable(project: Project) : BaseProjectConfigurable(proje
      * Refreshes project override field enabled states.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.0
      */
     private fun updateProjectSettingsEnabledState() {
         val enabled = useApplicationSettingsCheckBox?.isSelected != true
@@ -122,7 +122,7 @@ class CodexProjectConfigurable(project: Project) : BaseProjectConfigurable(proje
      * @return `true` when the selection changed or should be marked as chosen.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.0
      */
     private fun isApplicationSettingsSelectionModified(settings: ShogunDevPackProjectSettings): Boolean {
         val selected = useApplicationSettingsCheckBox?.isSelected == true
@@ -137,7 +137,7 @@ class CodexProjectConfigurable(project: Project) : BaseProjectConfigurable(proje
      * @return Selected permission mode, or workspace-write when unset.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.0
      */
     private fun selectedPermissionMode(): CodexPermissionMode =
         permissionModeComboBox?.selectedItem as? CodexPermissionMode ?: CodexPermissionMode.WORKSPACE_WRITE
@@ -150,7 +150,7 @@ class CodexProjectConfigurable(project: Project) : BaseProjectConfigurable(proje
      * @return Stored permission mode.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.0
      */
     private fun selectedStoredPermissionMode(settings: ShogunDevPackProjectSettings): CodexPermissionMode =
         CodexPermissionMode.fromProject(

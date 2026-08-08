@@ -74,7 +74,7 @@ abstract class BaseToggleAiTerminalToolWindowAction(private val definition: AiTe
      * @param project Current IntelliJ project.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.0
      */
     private fun showProjectView(project: Project) {
         if (!ShogunDevPackSettings.instance.autoHideProjectViewOnAiToggle) {

@@ -137,7 +137,7 @@ class ClaudeConfigurable : SearchableConfigurable {
      * @return Selected permission mode, or accept-edits when unset.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.0
      */
     private fun selectedPermissionMode(): ClaudePermissionMode =
         permissionModeComboBox?.selectedItem as? ClaudePermissionMode ?: ClaudePermissionMode.ACCEPT_EDITS

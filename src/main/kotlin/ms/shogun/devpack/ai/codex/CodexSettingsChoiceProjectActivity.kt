@@ -17,7 +17,7 @@ import ms.shogun.devpack.settings.ai.codex.CodexProjectConfigurable
  * Prompts projects to choose Codex application defaults or project-level overrides.
  *
  * @author Almighty-Shogun
- * @since Unreleased
+ * @since 1.4.0
  */
 class CodexSettingsChoiceProjectActivity : ProjectActivity {
     override suspend fun execute(project: Project) {

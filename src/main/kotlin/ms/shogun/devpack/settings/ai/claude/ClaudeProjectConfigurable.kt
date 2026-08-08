@@ -104,7 +104,7 @@ class ClaudeProjectConfigurable(project: Project) : BaseProjectConfigurable(proj
      * Refreshes project override field enabled states.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.0
      */
     private fun updateProjectSettingsEnabledState() {
         val enabled = useApplicationSettingsCheckBox?.isSelected != true
@@ -122,7 +122,7 @@ class ClaudeProjectConfigurable(project: Project) : BaseProjectConfigurable(proj
      * @return `true` when the selection changed or should be marked as chosen.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.0
      */
     private fun isApplicationSettingsSelectionModified(settings: ShogunDevPackProjectSettings): Boolean {
         val selected = useApplicationSettingsCheckBox?.isSelected == true
@@ -136,7 +136,7 @@ class ClaudeProjectConfigurable(project: Project) : BaseProjectConfigurable(proj
      * @return Selected permission mode, or accept-edits when unset.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.0
      */
     private fun selectedPermissionMode(): ClaudePermissionMode =
         permissionModeComboBox?.selectedItem as? ClaudePermissionMode ?: ClaudePermissionMode.ACCEPT_EDITS
@@ -149,7 +149,7 @@ class ClaudeProjectConfigurable(project: Project) : BaseProjectConfigurable(proj
      * @return Stored permission mode.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.0
      */
     private fun selectedStoredPermissionMode(settings: ShogunDevPackProjectSettings): ClaudePermissionMode =
         ClaudePermissionMode.fromProject(

@@ -9,7 +9,7 @@ import ms.shogun.devpack.ShogunBundle.message
  * @property labelKey Resource bundle key used for display text.
  *
  * @author Almighty-Shogun
- * @since Unreleased
+ * @since 1.4.0
  */
 enum class CodexPermissionMode(val arguments: List<String>, private val labelKey: String) {
     CODEX_DEFAULT(
@@ -44,7 +44,7 @@ enum class CodexPermissionMode(val arguments: List<String>, private val labelKey
          * @return Matching permission mode, or workspace write when unknown.
          *
          * @author Almighty-Shogun
-         * @since Unreleased
+         * @since 1.4.0
          */
         fun from(value: String?): CodexPermissionMode = entries.firstOrNull { mode ->
             mode.name == value
@@ -59,7 +59,7 @@ enum class CodexPermissionMode(val arguments: List<String>, private val labelKey
          * @return Matching permission mode, or the legacy-equivalent mode when unset.
          *
          * @author Almighty-Shogun
-         * @since Unreleased
+         * @since 1.4.0
          */
         fun fromProject(value: String?, allowProjectWorkWithoutApproval: Boolean): CodexPermissionMode = entries.firstOrNull { mode ->
             mode.name == value

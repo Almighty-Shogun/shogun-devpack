@@ -1,6 +1,6 @@
 # Shogun's DevPack Changelog
 
-## [Unreleased]
+## [1.4.0]
 
 ### Added
 
