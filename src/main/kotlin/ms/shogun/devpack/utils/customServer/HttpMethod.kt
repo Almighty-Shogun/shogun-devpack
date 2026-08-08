@@ -24,9 +24,8 @@ enum class HttpMethod {
          * @author Almighty-Shogun
          * @since 1.0.0
          */
-        fun from(value: String?): HttpMethod =
-            entries.firstOrNull { method ->
-                method.name == value
-            } ?: POST
+        fun from(value: String?): HttpMethod = entries.firstOrNull { method ->
+            method.name == value
+        } ?: POST
     }
 }

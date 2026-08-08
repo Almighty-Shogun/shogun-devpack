@@ -32,7 +32,7 @@ class CSharpFileAction : BaseTemplateFileAction(
         TemplateKind(message("template.kind.json-model"), PluginIcons.csharp, "JSON Model"),
         TemplateKind(message("template.kind.remote-command"), PluginIcons.csharp, "Remote Command"),
         TemplateKind(message("template.kind.console-command"), PluginIcons.csharp, "Console Command"),
-        TemplateKind(message("template.kind.dependency-injection"), PluginIcons.csharp, "Dependency Injection"),
+        TemplateKind(message("template.kind.dependency-injection"), PluginIcons.csharp, "Dependency Injection")
     )
 
     override fun createFromTemplate(
@@ -42,9 +42,8 @@ class CSharpFileAction : BaseTemplateFileAction(
         requestedName: String
     ): PsiFile? {
         val namespace = CSharpNamespaceResolver.resolve(directory, project)
-        val templateName = template.logicalName()
 
-        return when (templateName) {
+        return when (val templateName = template.logicalName()) {
             "Dependency Injection" -> createClassAndInterface(project, directory, template, requestedName, namespace)
             else -> {
                 val typeName = classFileName(templateName, requestedName)
@@ -163,13 +162,12 @@ class CSharpFileAction : BaseTemplateFileAction(
         fileName: String,
         isInterface: Boolean,
         namespace: String
-    ): Properties =
-        FileTemplateManager.getInstance(project).defaultProperties.apply {
-            setProperty("NAME", fileName)
-            setProperty("NAME_NORMALIZED", toKebabCase(requestedName))
-            setProperty("NAMESPACE", namespace)
-            setProperty("TYPE", if (isInterface) "interface" else "class")
-        }
+    ): Properties = FileTemplateManager.getInstance(project).defaultProperties.apply {
+        setProperty("NAME", fileName)
+        setProperty("NAME_NORMALIZED", toKebabCase(requestedName))
+        setProperty("NAMESPACE", namespace)
+        setProperty("TYPE", if (isInterface) "interface" else "class")
+    }
 
     /**
      * Applies C# suffix conventions for generated class file names.
@@ -182,13 +180,12 @@ class CSharpFileAction : BaseTemplateFileAction(
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun classFileName(templateName: String, requestedName: String): String =
-        when (templateName) {
-            "Service" -> "${baseTypeName(templateName, requestedName)}Service"
-            "Console Command" -> "${baseTypeName(templateName, requestedName)}ConsoleCommand"
-            "Remote Command" -> "${baseTypeName(templateName, requestedName)}RemoteCommand"
-            else -> requestedName
-        }
+    private fun classFileName(templateName: String, requestedName: String): String = when (templateName) {
+        "Service" -> "${baseTypeName(templateName, requestedName)}Service"
+        "Console Command" -> "${baseTypeName(templateName, requestedName)}ConsoleCommand"
+        "Remote Command" -> "${baseTypeName(templateName, requestedName)}RemoteCommand"
+        else -> requestedName
+    }
 
     /**
      * Removes a template-owned suffix from the requested type name before the template applies it again.
@@ -201,13 +198,12 @@ class CSharpFileAction : BaseTemplateFileAction(
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun baseTypeName(templateName: String, requestedName: String): String =
-        when (templateName) {
-            "Service" -> requestedName.removeSuffix("Service")
-            "Console Command" -> requestedName.removeSuffix("ConsoleCommand")
-            "Remote Command" -> requestedName.removeSuffix("RemoteCommand")
-            else -> requestedName
-        }
+    private fun baseTypeName(templateName: String, requestedName: String): String = when (templateName) {
+        "Service" -> requestedName.removeSuffix("Service")
+        "Console Command" -> requestedName.removeSuffix("ConsoleCommand")
+        "Remote Command" -> requestedName.removeSuffix("RemoteCommand")
+        else -> requestedName
+    }
 
     private fun FileTemplate.logicalName(): String = name.substringBeforeLast('.')
 }

@@ -102,12 +102,9 @@ object SortLinesByLengthFormatter {
      * @author Almighty-Shogun
      * @since 1.1.0
      */
-    private fun render(groups: List<SortableLineGroup>, newline: String): String =
-        groups
-            .flatMap { group ->
-                group.lines
-            }
-            .joinToString(newline)
+    private fun render(groups: List<SortableLineGroup>, newline: String): String = groups.flatMap { group ->
+        group.lines
+    }.joinToString(newline)
 
     /**
      * Sortable selected-code line group.

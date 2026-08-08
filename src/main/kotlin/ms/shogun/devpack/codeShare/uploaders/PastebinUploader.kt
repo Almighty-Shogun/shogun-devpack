@@ -91,11 +91,10 @@ class PastebinUploader(
         request: CodeShareRequest,
         developerKey: String,
         includeSyntaxFormat: Boolean
-    ): HttpResponse<String> =
-        httpClient.send(
-            pasteRequest(request, developerKey, includeSyntaxFormat),
-            HttpResponse.BodyHandlers.ofString(),
-        )
+    ): HttpResponse<String> = httpClient.send(
+        pasteRequest(request, developerKey, includeSyntaxFormat),
+        HttpResponse.BodyHandlers.ofString(),
+    )
 
     /**
      * Builds the URL-encoded Pastebin form payload.

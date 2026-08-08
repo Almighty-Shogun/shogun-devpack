@@ -29,10 +29,13 @@ import ms.shogun.devpack.utils.PluginNotifications
 class UploadCodeAction : AnAction() {
     private val notifications = PluginNotifications(message("code-share.notification.category"))
 
+    @Suppress("UsePropertyAccessSyntax")
     override fun actionPerformed(anActionEvent: AnActionEvent) {
         val project = anActionEvent.project ?: return
+
         val uploadSource = uploadSource(project, anActionEvent) ?: run {
             notifications.warning(project, message("code-share.notification.no-source"))
+
             return
         }
 
@@ -182,12 +185,11 @@ class UploadCodeAction : AnAction() {
         private val content: String,
         private val syntaxName: String?
     ) : UploadSource {
-        override fun request(): CodeShareRequest =
-            CodeShareRequest(
-                fileName = fileName,
-                content = content,
-                syntaxName = syntaxName,
-            )
+        override fun request(): CodeShareRequest = CodeShareRequest(
+            fileName = fileName,
+            content = content,
+            syntaxName = syntaxName,
+        )
     }
 
     /**

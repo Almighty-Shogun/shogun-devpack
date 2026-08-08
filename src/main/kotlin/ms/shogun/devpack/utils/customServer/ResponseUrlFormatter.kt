@@ -23,16 +23,15 @@ object ResponseUrlFormatter {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun format(template: String, responseBody: String): String =
-        PLACEHOLDER_REGEX.replace(template) { matchResult ->
-            val path = matchResult.groupValues.getOrNull(1).orEmpty()
+    fun format(template: String, responseBody: String): String = PLACEHOLDER_REGEX.replace(template) { matchResult ->
+        val path = matchResult.groupValues.getOrNull(1).orEmpty()
 
-            if (path.isBlank()) {
-                responseBody.trim()
-            } else {
-                jsonValue(responseBody, path).orEmpty()
-            }
+        if (path.isBlank()) {
+            responseBody.trim()
+        } else {
+            jsonValue(responseBody, path).orEmpty()
         }
+    }
 
     /**
      * Extracts a nested string-like value from a JSON response.
@@ -67,10 +66,9 @@ object ResponseUrlFormatter {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun JsonElement.property(name: String): JsonElement? =
-        takeIf { element ->
-            element.isJsonObject
-        }?.asJsonObject?.get(name)
+    private fun JsonElement.property(name: String): JsonElement? = takeIf { element ->
+        element.isJsonObject
+    }?.asJsonObject?.get(name)
 
     /**
      * Converts a JSON element to a copied URL template value.

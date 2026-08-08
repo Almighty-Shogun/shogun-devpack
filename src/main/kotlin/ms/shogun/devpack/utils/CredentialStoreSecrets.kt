@@ -22,12 +22,11 @@ object CredentialStoreSecrets {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun secret(key: String): String? =
-        PasswordSafe.instance
-            .getPassword(attributes(key))
-            ?.takeIf { value ->
-                value.isNotBlank()
-            }
+    fun secret(key: String): String? = PasswordSafe.instance
+        .getPassword(attributes(key))
+        ?.takeIf { value ->
+            value.isNotBlank()
+        }
 
     /**
      * Reads a credential by internal key on a pooled thread.
@@ -38,13 +37,11 @@ object CredentialStoreSecrets {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun secretAsync(key: String, callback: (String?) -> Unit) {
-        ApplicationManager.getApplication().executeOnPooledThread {
-            val value = secret(key)
+    fun secretAsync(key: String, callback: (String?) -> Unit) = ApplicationManager.getApplication().executeOnPooledThread {
+        val value = secret(key)
 
-            ApplicationManager.getApplication().invokeLater {
-                callback(value)
-            }
+        ApplicationManager.getApplication().invokeLater {
+            callback(value)
         }
     }
 
@@ -76,10 +73,8 @@ object CredentialStoreSecrets {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun setSecretAsync(key: String, value: String?) {
-        ApplicationManager.getApplication().executeOnPooledThread {
-            setSecret(key, value)
-        }
+    fun setSecretAsync(key: String, value: String?) = ApplicationManager.getApplication().executeOnPooledThread {
+        setSecret(key, value)
     }
 
     /**

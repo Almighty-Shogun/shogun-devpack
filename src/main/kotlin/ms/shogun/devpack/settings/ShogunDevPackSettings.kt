@@ -30,6 +30,24 @@ class ShogunDevPackSettings : PersistentStateComponent<ShogunDevPackSettings.Sta
             settingsState.codexPath = value
         }
 
+    var codexResumeProjectSession: Boolean
+        get() = settingsState.codexResumeProjectSession
+        set(value) {
+            settingsState.codexResumeProjectSession = value
+        }
+
+    var codexPermissionMode: String
+        get() = settingsState.codexPermissionMode
+        set(value) {
+            settingsState.codexPermissionMode = value
+        }
+
+    var codexAdditionalArguments: String?
+        get() = settingsState.codexAdditionalArguments
+        set(value) {
+            settingsState.codexAdditionalArguments = value
+        }
+
     var claudeEnabled: Boolean
         get() = settingsState.claudeEnabled
         set(value) {
@@ -40,6 +58,24 @@ class ShogunDevPackSettings : PersistentStateComponent<ShogunDevPackSettings.Sta
         get() = settingsState.claudePath
         set(value) {
             settingsState.claudePath = value
+        }
+
+    var claudeResumeProjectSession: Boolean
+        get() = settingsState.claudeResumeProjectSession
+        set(value) {
+            settingsState.claudeResumeProjectSession = value
+        }
+
+    var claudePermissionMode: String
+        get() = settingsState.claudePermissionMode
+        set(value) {
+            settingsState.claudePermissionMode = value
+        }
+
+    var claudeAdditionalArguments: String?
+        get() = settingsState.claudeAdditionalArguments
+        set(value) {
+            settingsState.claudeAdditionalArguments = value
         }
 
     var codeShareUploader: String
@@ -173,8 +209,14 @@ class ShogunDevPackSettings : PersistentStateComponent<ShogunDevPackSettings.Sta
      *
      * @property codexEnabled Whether the Codex terminal integration is enabled.
      * @property codexPath Optional custom Codex executable path.
+     * @property codexResumeProjectSession Whether Codex should resume the latest session by default.
+     * @property codexPermissionMode Default Codex permission mode.
+     * @property codexAdditionalArguments Optional default extra Codex CLI arguments.
      * @property claudeEnabled Whether the Claude terminal integration is enabled.
      * @property claudePath Optional custom Claude executable path.
+     * @property claudeResumeProjectSession Whether Claude should continue the latest session by default.
+     * @property claudePermissionMode Default Claude permission mode.
+     * @property claudeAdditionalArguments Optional default extra Claude CLI arguments.
      * @property autoHideProjectViewOnAiToggle Whether AI terminal toggles hide the Project View.
      * @property autoHideProjectViewOnShiftTab Whether Shift Tab actions hide the Project View.
      * @property codeShareUploader Selected code sharing uploader.
@@ -202,8 +244,14 @@ class ShogunDevPackSettings : PersistentStateComponent<ShogunDevPackSettings.Sta
     data class State(
         var codexEnabled: Boolean = true,
         var codexPath: String? = null,
+        var codexResumeProjectSession: Boolean = true,
+        var codexPermissionMode: String = "WORKSPACE_WRITE",
+        var codexAdditionalArguments: String? = null,
         var claudeEnabled: Boolean = true,
         var claudePath: String? = null,
+        var claudeResumeProjectSession: Boolean = true,
+        var claudePermissionMode: String = "ACCEPT_EDITS",
+        var claudeAdditionalArguments: String? = null,
         var autoHideProjectViewOnAiToggle: Boolean = true,
         var autoHideProjectViewOnShiftTab: Boolean = true,
         var codeShareUploader: String = "GITHUB_GIST",

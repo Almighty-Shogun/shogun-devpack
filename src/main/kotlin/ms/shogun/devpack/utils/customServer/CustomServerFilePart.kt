@@ -11,12 +11,7 @@ package ms.shogun.devpack.utils.customServer
  * @author Almighty-Shogun
  * @since 1.0.0
  */
-data class CustomServerFilePart(
-    val fieldName: String,
-    val fileName: String,
-    val contentType: String,
-    val bytes: ByteArray
-) {
+data class CustomServerFilePart(val fieldName: String, val fileName: String, val contentType: String, val bytes: ByteArray) {
     override fun equals(other: Any?): Boolean {
         if (this === other) {
             return true

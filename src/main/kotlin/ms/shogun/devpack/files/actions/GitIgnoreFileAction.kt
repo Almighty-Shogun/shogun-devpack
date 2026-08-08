@@ -11,5 +11,5 @@ import ms.shogun.devpack.files.BaseFixedTemplateFileAction
 class GitIgnoreFileAction : BaseFixedTemplateFileAction(
     actionTextKey = "template.kind.gitignore",
     templateName = "Git Ignore",
-    fileName = ".gitignore",
+    fileName = ".gitignore"
 )

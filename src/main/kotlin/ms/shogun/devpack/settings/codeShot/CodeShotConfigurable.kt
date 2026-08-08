@@ -48,11 +48,9 @@ class CodeShotConfigurable : SearchableConfigurable {
         ShogunDevPackSettings.instance.codeShotOutputTarget = selectedOutputTarget().name
     }
 
-    override fun reset() {
-        outputTargetComboBox?.selectedItem = CodeShotOutputTarget.from(
-            ShogunDevPackSettings.instance.codeShotOutputTarget,
-        )
-    }
+    override fun reset() = outputTargetComboBox?.selectedItem = CodeShotOutputTarget.from(
+        ShogunDevPackSettings.instance.codeShotOutputTarget,
+    )
 
     override fun disposeUIResources() {
         outputTargetComboBox = null

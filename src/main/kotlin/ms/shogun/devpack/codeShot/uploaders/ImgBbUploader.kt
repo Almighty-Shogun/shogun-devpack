@@ -125,15 +125,14 @@ object ImgBbUploader {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun JsonObject.getAsString(name: String): String? =
-        get(name)
-            ?.takeIf { element ->
-                element.isJsonPrimitive
-            }
-            ?.asString
-            ?.takeIf { value ->
-                value.isNotBlank()
-            }
+    private fun JsonObject.getAsString(name: String): String? = get(name)
+        ?.takeIf { element ->
+            element.isJsonPrimitive
+        }
+        ?.asString
+        ?.takeIf { value ->
+            value.isNotBlank()
+        }
 
     /**
      * Reads an object property from a JSON object.
@@ -145,10 +144,9 @@ object ImgBbUploader {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun JsonObject.getObject(name: String): JsonObject? =
-        get(name)
-            ?.takeIf { element ->
-                element.isJsonObject
-            }
-            ?.asJsonObject
+    private fun JsonObject.getObject(name: String): JsonObject? = get(name)
+        ?.takeIf { element ->
+            element.isJsonObject
+        }
+        ?.asJsonObject
 }

@@ -20,23 +20,19 @@ data class LicenseTemplate(val id: String, val title: String, val spdxId: String
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun placeholders(): List<LicensePlaceholder> =
-        LicensePlaceholder.entries
-            .mapNotNull { placeholder ->
-                text.indexOf(placeholder.markedToken())
-                    .takeIf { index ->
-                        index >= 0
-                    }
-                    ?.let { index ->
-                        index to placeholder
-                    }
+    fun placeholders(): List<LicensePlaceholder> = LicensePlaceholder.entries.mapNotNull { placeholder ->
+        text.indexOf(placeholder.markedToken())
+            .takeIf { index ->
+                index >= 0
             }
-            .sortedBy { (index, _) ->
-                index
+            ?.let { index ->
+                index to placeholder
             }
-            .map { (_, placeholder) ->
-                placeholder
-            }
+    }.sortedBy { (index, _) ->
+        index
+    }.map { (_, placeholder) ->
+        placeholder
+    }
 
     /**
      * Renders the license text with user-entered placeholder values.
@@ -48,13 +44,12 @@ data class LicenseTemplate(val id: String, val title: String, val spdxId: String
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun render(values: Map<String, String>): String =
-        LicensePlaceholder.entries.fold(text) { renderedText, placeholder ->
-            renderedText.replace(
-                placeholder.markedToken(),
-                values[placeholder.token].orEmpty(),
-            )
-        }
+    fun render(values: Map<String, String>): String = LicensePlaceholder.entries.fold(text) { renderedText, placeholder ->
+        renderedText.replace(
+            placeholder.markedToken(),
+            values[placeholder.token].orEmpty(),
+        )
+    }
 
     override fun toString(): String = "$title ($spdxId)"
 

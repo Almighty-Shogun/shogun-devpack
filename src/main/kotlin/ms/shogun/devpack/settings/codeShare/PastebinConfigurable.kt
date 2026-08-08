@@ -74,9 +74,9 @@ class PastebinConfigurable : SearchableConfigurable {
             currentPastebinUserKey != null
         }
 
-        return selectedPastebinVisibility() != PastebinVisibility.from(settings.pastebinVisibility) ||
-            pastebinDeveloperKeyModified ||
-            pastebinUserKeyModified
+        return selectedPastebinVisibility() != PastebinVisibility.from(settings.pastebinVisibility)
+            || pastebinDeveloperKeyModified
+            || pastebinUserKeyModified
     }
 
     override fun apply() {

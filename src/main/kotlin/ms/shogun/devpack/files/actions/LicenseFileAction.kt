@@ -16,10 +16,11 @@ import ms.shogun.devpack.files.license.LicenseTemplateDialog
 class LicenseFileAction : BaseFixedTemplateFileAction(
     actionTextKey = "template.kind.license",
     templateName = "LICENSE",
-    fileName = "LICENSE",
+    fileName = "LICENSE"
 ) {
     override fun customizeProperties(project: Project, properties: Properties): Properties? {
         val dialog = LicenseTemplateDialog()
+
         if (!dialog.showAndGet()) {
             return null
         }

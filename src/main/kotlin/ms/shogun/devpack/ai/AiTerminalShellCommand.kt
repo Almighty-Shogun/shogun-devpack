@@ -40,14 +40,13 @@ object AiTerminalShellCommand {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun shellCommand(command: List<String>): String =
-        command.joinToString(" ") { argument ->
-            if (SystemInfo.isWindows) {
-                argument
-            } else {
-                unixShellArgument(argument)
-            }
+    private fun shellCommand(command: List<String>): String = command.joinToString(" ") { argument ->
+        if (SystemInfo.isWindows) {
+            argument
+        } else {
+            unixShellArgument(argument)
         }
+    }
 
     /**
      * Escapes one argument for a POSIX shell.

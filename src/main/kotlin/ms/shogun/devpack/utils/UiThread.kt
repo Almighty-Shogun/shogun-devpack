@@ -21,9 +21,7 @@ fun runOnUiThread(action: () -> Unit) = ApplicationManager.getApplication().invo
  * @author Almighty-Shogun
  * @since 1.0.0
  */
-fun runOnUiThreadAfterDelay(delayMillis: Long, action: () -> Unit) {
-    ApplicationManager.getApplication().executeOnPooledThread {
-        Thread.sleep(delayMillis)
-        runOnUiThread(action)
-    }
+fun runOnUiThreadAfterDelay(delayMillis: Long, action: () -> Unit) = ApplicationManager.getApplication().executeOnPooledThread {
+    Thread.sleep(delayMillis)
+    runOnUiThread(action)
 }

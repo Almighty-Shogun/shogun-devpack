@@ -7,8 +7,8 @@ import com.intellij.psi.PsiDirectory
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.util.io.FileUtilRt
 import com.intellij.ide.fileTemplates.FileTemplate
-import com.intellij.ide.fileTemplates.FileTemplateManager
 import com.intellij.ide.fileTemplates.FileTemplateUtil
+import com.intellij.ide.fileTemplates.FileTemplateManager
 import com.intellij.ide.actions.CreateFileFromTemplateAction
 import com.intellij.ide.actions.CreateFileFromTemplateDialog
 
@@ -46,20 +46,19 @@ abstract class BaseTemplateFileAction(
         }
     }
 
-    override fun createFileFromTemplate(name: String, template: FileTemplate, directory: PsiDirectory): PsiFile? =
-        runCatching {
-            val target = resolveTargetDirectory(directory, FileUtilRt.getNameWithoutExtension(name))
+    override fun createFileFromTemplate(name: String, template: FileTemplate, directory: PsiDirectory): PsiFile? = runCatching {
+        val target = resolveTargetDirectory(directory, FileUtilRt.getNameWithoutExtension(name))
 
-            createFromTemplate(
-                project = directory.project,
-                directory = target.directory,
-                template = template,
-                requestedName = target.fileName,
-            )
-        }.getOrElse { error ->
-            notifications.error(directory.project, message("file.create.error", error.message.orEmpty()))
-            null
-        }
+        createFromTemplate(
+            project = directory.project,
+            directory = target.directory,
+            template = template,
+            requestedName = target.fileName,
+        )
+    }.getOrElse { error ->
+        notifications.error(directory.project, message("file.create.error", error.message.orEmpty()))
+        null
+    }
 
     /**
      * Creates a file for the selected template kind.
@@ -119,9 +118,7 @@ abstract class BaseTemplateFileAction(
         template: FileTemplate,
         fileName: String,
         properties: Properties
-    ): PsiFile =
-        FileTemplateUtil.createFromTemplate(template, fileName, properties, directory)
-            .containingFile
+    ): PsiFile = FileTemplateUtil.createFromTemplate(template, fileName, properties, directory).containingFile
 
     /**
      * Splits names like `messages/IMessage` into target directories and final file name.

@@ -62,13 +62,12 @@ class SettingsNotice private constructor(text: String, private val style: Style)
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun iconConstraints(): GridBagConstraints =
-        GridBagConstraints().apply {
-            gridx = 0
-            gridy = 0
-            anchor = GridBagConstraints.NORTHWEST
-            insets = JBUI.insetsRight(10)
-        }
+    private fun iconConstraints(): GridBagConstraints = GridBagConstraints().apply {
+        gridx = 0
+        gridy = 0
+        anchor = GridBagConstraints.NORTHWEST
+        insets = JBUI.insetsRight(10)
+    }
 
     /**
      * Builds constraints for the notice text.
@@ -78,14 +77,13 @@ class SettingsNotice private constructor(text: String, private val style: Style)
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun textConstraints(): GridBagConstraints =
-        GridBagConstraints().apply {
-            gridx = 1
-            gridy = 0
-            weightx = 1.0
-            fill = GridBagConstraints.HORIZONTAL
-            anchor = GridBagConstraints.WEST
-        }
+    private fun textConstraints(): GridBagConstraints = GridBagConstraints().apply {
+        gridx = 1
+        gridy = 0
+        weightx = 1.0
+        fill = GridBagConstraints.HORIZONTAL
+        anchor = GridBagConstraints.WEST
+    }
 
     /**
      * Visual style for a settings notice.
@@ -98,12 +96,7 @@ class SettingsNotice private constructor(text: String, private val style: Style)
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    enum class Style(
-        val icon: Icon,
-        val backgroundColor: Color,
-        val borderColor: Color,
-        val textColor: Color
-    ) {
+    enum class Style(val icon: Icon, val backgroundColor: Color, val borderColor: Color, val textColor: Color) {
         INFO(
             icon = AllIcons.General.NotificationInfo,
             backgroundColor = JBColor(Color(0xEAF6FF), Color(0x102F44)),

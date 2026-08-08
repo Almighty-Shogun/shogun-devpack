@@ -37,36 +37,33 @@ class LicenseTemplateDialog : DialogWrapper(true) {
         init()
     }
 
-    override fun createCenterPanel(): JComponent =
-        JPanel(GridBagLayout()).apply {
-            add(
-                SettingsUi.label(message("license.dialog.type")),
-                SettingsUi.cellConstraints(row = 0, column = 0, bottomInset = 8, rightInset = 8)
+    override fun createCenterPanel(): JComponent = JPanel(GridBagLayout()).apply {
+        add(
+            SettingsUi.label(message("license.dialog.type")),
+            SettingsUi.cellConstraints(row = 0, column = 0, bottomInset = 8, rightInset = 8)
+        )
+        add(
+            licenseComboBox,
+            SettingsUi.cellConstraints(
+                row = 0,
+                column = 1,
+                weight = 1.0,
+                bottomInset = 8,
+                fill = GridBagConstraints.HORIZONTAL
             )
-            add(
-                licenseComboBox,
-                SettingsUi.cellConstraints(
-                    row = 0,
-                    column = 1,
-                    weight = 1.0,
-                    bottomInset = 8,
-                    fill = GridBagConstraints.HORIZONTAL
-                )
-            )
-            add(fieldPanel, SettingsUi.fullWidthConstraints(row = 1, topInset = 8, gridWidth = 2))
+        )
+        add(fieldPanel, SettingsUi.fullWidthConstraints(row = 1, topInset = 8, gridWidth = 2))
+    }
+
+    override fun doValidate(): ValidationInfo? = selectedLicense().placeholders().firstNotNullOfOrNull { placeholder ->
+        val field = fieldByToken[placeholder.token] ?: return@firstNotNullOfOrNull null
+
+        if (field.text.trim().isEmpty()) {
+            ValidationInfo(message("license.dialog.field.required", placeholder.label), field)
+        } else {
+            null
         }
-
-    override fun doValidate(): ValidationInfo? =
-        selectedLicense().placeholders()
-            .firstNotNullOfOrNull { placeholder ->
-                val field = fieldByToken[placeholder.token] ?: return@firstNotNullOfOrNull null
-
-                if (field.text.trim().isEmpty()) {
-                    ValidationInfo(message("license.dialog.field.required", placeholder.label), field)
-                } else {
-                    null
-                }
-            }
+    }
 
     /**
      * Renders the selected license with the entered values.
@@ -76,10 +73,7 @@ class LicenseTemplateDialog : DialogWrapper(true) {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun licenseText(): String =
-        selectedLicense().render(
-            fieldByToken.mapValues { (_, field) -> field.text.trim() }
-        )
+    fun licenseText(): String = selectedLicense().render(fieldByToken.mapValues { (_, field) -> field.text.trim() })
 
     /**
      * Rebuilds the dynamic placeholder fields for the selected license.
@@ -92,6 +86,7 @@ class LicenseTemplateDialog : DialogWrapper(true) {
         fieldByToken.clear()
 
         val placeholders = selectedLicense().placeholders()
+
         if (placeholders.isEmpty()) {
             fieldPanel.add(
                 SettingsUi.label(message("license.dialog.no-fields")),
@@ -131,6 +126,5 @@ class LicenseTemplateDialog : DialogWrapper(true) {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun selectedLicense(): LicenseTemplate =
-        licenseComboBox.selectedItem as? LicenseTemplate ?: licenseTemplates.first()
+    private fun selectedLicense(): LicenseTemplate = licenseComboBox.selectedItem as? LicenseTemplate ?: licenseTemplates.first()
 }

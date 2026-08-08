@@ -82,24 +82,23 @@ object CSharpNamespaceResolver {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun readRootNamespace(projectFile: VirtualFile): String? =
-        runCatching {
-            val documentBuilder = DocumentBuilderFactory.newInstance().apply {
-                isNamespaceAware = false
-                setFeature("https://apache.org/xml/features/disallow-doctype-decl", true)
-                setFeature("https://xml.org/sax/features/external-general-entities", false)
-                setFeature("https://xml.org/sax/features/external-parameter-entities", false)
-            }.newDocumentBuilder()
+    private fun readRootNamespace(projectFile: VirtualFile): String? = runCatching {
+        val documentBuilder = DocumentBuilderFactory.newInstance().apply {
+            isNamespaceAware = false
+            setFeature("https://apache.org/xml/features/disallow-doctype-decl", true)
+            setFeature("https://xml.org/sax/features/external-general-entities", false)
+            setFeature("https://xml.org/sax/features/external-parameter-entities", false)
+        }.newDocumentBuilder()
 
-            val document = ByteArrayInputStream(projectFile.contentsToByteArray()).use(documentBuilder::parse)
-            val nodes = document.getElementsByTagName("RootNamespace")
+        val document = ByteArrayInputStream(projectFile.contentsToByteArray()).use(documentBuilder::parse)
+        val nodes = document.getElementsByTagName("RootNamespace")
 
-            (0 until nodes.length)
-                .asSequence()
-                .mapNotNull { nodes.item(it) as? Element }
-                .map { it.textContent.trim() }
-                .firstOrNull { it.isNotBlank() }
-        }.getOrNull()
+        (0 until nodes.length)
+            .asSequence()
+            .mapNotNull { nodes.item(it) as? Element }
+            .map { it.textContent.trim() }
+            .firstOrNull { it.isNotBlank() }
+    }.getOrNull()
 
     /**
      * Returns this file path relative to a known parent directory.

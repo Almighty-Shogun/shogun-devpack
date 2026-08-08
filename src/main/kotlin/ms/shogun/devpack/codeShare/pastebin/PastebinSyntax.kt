@@ -36,10 +36,9 @@ object PastebinSyntax {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun fromExtension(extension: String?): String? =
-        extension
-            ?.lowercase()
-            ?.let { syntaxName ->
-                syntaxNames[syntaxName]
-            }
+    fun fromExtension(extension: String?): String? = extension
+        ?.lowercase()
+        ?.let { syntaxName ->
+            syntaxNames[syntaxName]
+        }
 }

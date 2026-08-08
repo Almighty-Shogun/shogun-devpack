@@ -39,6 +39,7 @@ import ms.shogun.devpack.ShogunBundle.message
  * @since 1.0.0
  */
 abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTerminalDefinition) : ToolWindowFactory {
+    @Suppress("UsePropertyAccessSyntax")
     override fun createToolWindowContent(project: Project, toolWindow: ToolWindow) {
         val rootPanel = JBPanel<JBPanel<*>>(BorderLayout()).withBorder(JBUI.Borders.empty(4))
         val terminalPanel = JBPanelWithEmptyText(BorderLayout())
@@ -59,8 +60,9 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
             listOf(
                 createReloadSessionAction(project, toolWindow.disposable, state),
                 createCloseSessionAction(toolWindow, state),
-            ),
+            )
         )
+
         toolWindow.setAdditionalGearActions(DefaultActionGroup())
 
         registerSessionStarter(project, toolWindow, state)
@@ -150,21 +152,19 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun registerSessionStarter(project: Project, toolWindow: ToolWindow, state: AiTerminalSessionState) {
-        project.messageBus
-            .connect(toolWindow.disposable)
-            .subscribe(
-                ToolWindowManagerListener.TOPIC,
-                object : ToolWindowManagerListener {
-                    override fun toolWindowShown(shownToolWindow: ToolWindow) {
-                        if (shownToolWindow.id == definition.toolWindowId) {
-                            startSession(project, toolWindow.disposable, state)
-                            focusActiveSession(project, state)
-                        }
+    private fun registerSessionStarter(project: Project, toolWindow: ToolWindow, state: AiTerminalSessionState) = project.messageBus
+        .connect(toolWindow.disposable)
+        .subscribe(
+            ToolWindowManagerListener.TOPIC,
+            object : ToolWindowManagerListener {
+                override fun toolWindowShown(shownToolWindow: ToolWindow) {
+                    if (shownToolWindow.id == definition.toolWindowId) {
+                        startSession(project, toolWindow.disposable, state)
+                        focusActiveSession(project, state)
                     }
-                },
-            )
-    }
+                }
+            },
+        )
 
     /**
      * Requests keyboard focus for the active terminal session.
@@ -359,11 +359,10 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun executableSearchPath(): String =
-        (userExecutableDirectories() + System.getenv(PATH_ENVIRONMENT_VARIABLE).orEmpty())
-            .filter(String::isNotBlank)
-            .distinct()
-            .joinToString(File.pathSeparator)
+    private fun executableSearchPath(): String = (userExecutableDirectories() + System.getenv(PATH_ENVIRONMENT_VARIABLE).orEmpty())
+        .filter(String::isNotBlank)
+        .distinct()
+        .joinToString(File.pathSeparator)
 
     /**
      * Resolves user binary directories that desktop-launched IDE processes often miss.
@@ -394,12 +393,11 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun nvmNodeExecutableDirectories(homeDirectory: String): List<String> =
-        File(homeDirectory, ".nvm/versions/node")
-            .listFiles(File::isDirectory)
-            .orEmpty()
-            .map { nodeVersionDirectory -> File(nodeVersionDirectory, "bin").path }
-            .filter { executableDirectory -> File(executableDirectory).isDirectory }
+    private fun nvmNodeExecutableDirectories(homeDirectory: String): List<String> = File(homeDirectory, ".nvm/versions/node")
+        .listFiles(File::isDirectory)
+        .orEmpty()
+        .map { nodeVersionDirectory -> File(nodeVersionDirectory, "bin").path }
+        .filter { executableDirectory -> File(executableDirectory).isDirectory }
 
     /**
      * Mutable terminal state scoped to one project tool-window content instance.

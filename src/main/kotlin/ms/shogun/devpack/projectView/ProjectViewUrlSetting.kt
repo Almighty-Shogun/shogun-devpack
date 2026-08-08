@@ -39,9 +39,7 @@ object ProjectViewUrlSetting {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun refreshOpenProjectViews() {
-        ProjectManager.getInstance().openProjects.forEach { project ->
-            ProjectView.getInstance(project).refresh()
-        }
+    fun refreshOpenProjectViews() = ProjectManager.getInstance().openProjects.forEach { project ->
+        ProjectView.getInstance(project).refresh()
     }
 }

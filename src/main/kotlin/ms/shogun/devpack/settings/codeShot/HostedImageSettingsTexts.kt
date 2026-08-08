@@ -11,9 +11,4 @@ package ms.shogun.devpack.settings.codeShot
  * @author Almighty-Shogun
  * @since 1.0.0
  */
-data class HostedImageSettingsTexts(
-    val displayName: String,
-    val notice: String,
-    val apiKeyLabel: String,
-    val apiKeyDescription: String
-)
+data class HostedImageSettingsTexts(val displayName: String, val notice: String, val apiKeyLabel: String, val apiKeyDescription: String)

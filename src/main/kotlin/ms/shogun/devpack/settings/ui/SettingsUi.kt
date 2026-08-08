@@ -8,10 +8,17 @@ import javax.swing.ScrollPaneConstants
 
 import com.intellij.util.ui.JBUI
 import com.intellij.ui.TitledSeparator
+import com.intellij.openapi.ui.Messages
 import com.intellij.ui.components.JBTextArea
 import com.intellij.ui.components.JBTextField
 import com.intellij.ui.components.JBScrollPane
 import com.intellij.ui.components.JBPasswordField
+import com.intellij.openapi.ui.TextBrowseFolderListener
+import com.intellij.openapi.ui.TextFieldWithBrowseButton
+import com.intellij.openapi.application.ApplicationManager
+import com.intellij.openapi.fileChooser.FileChooserDescriptor
+
+import ms.shogun.devpack.ShogunBundle.message
 
 /**
  * Shared Swing helpers used by plugin settings pages.
@@ -66,16 +73,15 @@ object SettingsUi {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun normalizedPassword(passwordField: JBPasswordField?): String? =
-        passwordField
-            ?.password
-            ?.concatToString()
-            ?.trim()
-            ?.let { value ->
-                value.ifEmpty {
-                    null
-                }
+    fun normalizedPassword(passwordField: JBPasswordField?): String? = passwordField
+        ?.password
+        ?.concatToString()
+        ?.trim()
+        ?.let { value ->
+            value.ifEmpty {
+                null
             }
+        }
 
     /**
      * Converts blank text field input into a nullable setting value.
@@ -87,13 +93,12 @@ object SettingsUi {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun normalizedText(textField: JBTextField?): String? =
-        textField
-            ?.text
-            ?.trim()
-            ?.ifEmpty {
-                null
-            }
+    fun normalizedText(textField: JBTextField?): String? = textField
+        ?.text
+        ?.trim()
+        ?.ifEmpty {
+            null
+        }
 
     /**
      * Converts blank text area input into a nullable setting value.
@@ -105,13 +110,12 @@ object SettingsUi {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun normalizedText(textArea: JBTextArea?): String? =
-        textArea
-            ?.text
-            ?.trim()
-            ?.ifEmpty {
-                null
-            }
+    fun normalizedText(textArea: JBTextArea?): String? = textArea
+        ?.text
+        ?.trim()
+        ?.ifEmpty {
+            null
+        }
 
     /**
      * Reads a text field with fallback for blank input.
@@ -124,13 +128,12 @@ object SettingsUi {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun nonBlankText(textField: JBTextField?, fallback: String): String =
-        textField
-            ?.text
-            ?.trim()
-            ?.takeIf { value ->
-                value.isNotBlank()
-            } ?: fallback
+    fun nonBlankText(textField: JBTextField?, fallback: String): String = textField
+        ?.text
+        ?.trim()
+        ?.takeIf { value ->
+            value.isNotBlank()
+        } ?: fallback
 
     /**
      * Creates a wrapping text area for multiline settings values.
@@ -142,14 +145,73 @@ object SettingsUi {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun wrappingTextArea(rows: Int): JBTextArea =
-        object : JBTextArea() {
-            override fun getScrollableTracksViewportWidth(): Boolean = true
-        }.apply {
-            this.rows = rows
-            lineWrap = true
-            wrapStyleWord = true
+    fun wrappingTextArea(rows: Int): JBTextArea = object : JBTextArea() {
+        override fun getScrollableTracksViewportWidth(): Boolean = true
+    }.apply {
+        this.rows = rows
+        lineWrap = true
+        wrapStyleWord = true
+    }
+
+    /**
+     * Creates a path field with a browse button for executable selections.
+     *
+     * @param title Browse dialog title.
+     * @param description Browse dialog description.
+     *
+     * @return Browse-capable text field used for executable paths.
+     *
+     * @author Almighty-Shogun
+     * @since Unreleased
+     */
+    fun executablePathTextField(title: String, description: String): TextFieldWithBrowseButton = TextFieldWithBrowseButton().apply {
+        addBrowseFolderListener(
+            TextBrowseFolderListener(
+                FileChooserDescriptor(true, false, false, false, false, false)
+                    .withTitle(title)
+                    .withDescription(description),
+            )
+        )
+    }
+
+    /**
+     * Converts blank path input into a nullable setting value.
+     *
+     * @param textField Text field containing a path value.
+     *
+     * @return Trimmed path, or `null` when blank.
+     *
+     * @author Almighty-Shogun
+     * @since Unreleased
+     */
+    fun normalizedPath(textField: TextFieldWithBrowseButton?): String? = textField
+        ?.text
+        ?.trim()
+        ?.let { path ->
+            path.ifEmpty {
+                null
+            }
         }
+
+    /**
+     * Asks the user whether the IDE should restart after changing tool window registration settings.
+     *
+     * @author Almighty-Shogun
+     * @since Unreleased
+     */
+    fun promptRestart() {
+        val result = Messages.showYesNoDialog(
+            message("settings.restart.message"),
+            message("settings.restart.title"),
+            message("settings.restart.now"),
+            message("settings.restart.later"),
+            Messages.getQuestionIcon()
+        )
+
+        if (result == Messages.YES) {
+            ApplicationManager.getApplication().restart()
+        }
+    }
 
     /**
      * Wraps a text area in a scroll pane that prevents horizontal scrolling.
@@ -161,11 +223,10 @@ object SettingsUi {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun verticalScrollPane(textArea: JBTextArea): JComponent =
-        JBScrollPane(textArea).apply {
-            horizontalScrollBarPolicy = ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER
-            verticalScrollBarPolicy = ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED
-        }
+    fun verticalScrollPane(textArea: JBTextArea): JComponent = JBScrollPane(textArea).apply {
+        horizontalScrollBarPolicy = ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER
+        verticalScrollBarPolicy = ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED
+    }
 
     /**
      * Builds constraints for full-width rows.
@@ -187,16 +248,15 @@ object SettingsUi {
         leftInset: Int = 0,
         bottomInset: Int = 0,
         gridWidth: Int = 1
-    ): GridBagConstraints =
-        GridBagConstraints().apply {
-            gridx = 0
-            gridy = row
-            gridwidth = gridWidth
-            weightx = 1.0
-            fill = GridBagConstraints.HORIZONTAL
-            anchor = GridBagConstraints.WEST
-            insets = JBUI.insets(topInset, leftInset, bottomInset, 0)
-        }
+    ): GridBagConstraints = GridBagConstraints().apply {
+        gridx = 0
+        gridy = row
+        gridwidth = gridWidth
+        weightx = 1.0
+        fill = GridBagConstraints.HORIZONTAL
+        anchor = GridBagConstraints.WEST
+        insets = JBUI.insets(topInset, leftInset, bottomInset, 0)
+    }
 
     /**
      * Builds constraints for a grid cell in a multi-column settings row.
@@ -224,15 +284,14 @@ object SettingsUi {
         bottomInset: Int = 0,
         rightInset: Int = 0,
         fill: Int = GridBagConstraints.NONE
-    ): GridBagConstraints =
-        GridBagConstraints().apply {
-            gridx = column
-            gridy = row
-            weightx = weight
-            this.fill = fill
-            anchor = GridBagConstraints.WEST
-            insets = JBUI.insets(topInset, leftInset, bottomInset, rightInset)
-        }
+    ): GridBagConstraints = GridBagConstraints().apply {
+        gridx = column
+        gridy = row
+        weightx = weight
+        this.fill = fill
+        anchor = GridBagConstraints.WEST
+        insets = JBUI.insets(topInset, leftInset, bottomInset, rightInset)
+    }
 
     /**
      * Builds constraints for the flexible filler row.
@@ -242,12 +301,11 @@ object SettingsUi {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun fillerConstraints(): GridBagConstraints =
-        GridBagConstraints().apply {
-            gridx = 0
-            gridy = GridBagConstraints.RELATIVE
-            weightx = 1.0
-            weighty = 1.0
-            fill = GridBagConstraints.BOTH
-        }
+    fun fillerConstraints(): GridBagConstraints = GridBagConstraints().apply {
+        gridx = 0
+        gridy = GridBagConstraints.RELATIVE
+        weightx = 1.0
+        weighty = 1.0
+        fill = GridBagConstraints.BOTH
+    }
 }

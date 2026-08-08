@@ -11,10 +11,10 @@ import ms.shogun.devpack.ShogunBundle.message
  * @since 1.0.0
  */
 enum class CodeShotOutputTarget(private val labelKey: String) {
-    CLIPBOARD("code-shot.output.clipboard"),
-    FREEIMAGE_HOST("code-shot.output.freeimage-host"),
     IMGBB("code-shot.output.imgbb"),
-    CUSTOM_SERVER("code-shot.output.custom-server");
+    CLIPBOARD("code-shot.output.clipboard"),
+    CUSTOM_SERVER("code-shot.output.custom-server"),
+    FREEIMAGE_HOST("code-shot.output.freeimage-host");
 
     override fun toString(): String = message(labelKey)
 
@@ -29,9 +29,8 @@ enum class CodeShotOutputTarget(private val labelKey: String) {
          * @author Almighty-Shogun
          * @since 1.0.0
          */
-        fun from(value: String?): CodeShotOutputTarget =
-            entries.firstOrNull { target ->
-                target.name == value
-            } ?: CLIPBOARD
+        fun from(value: String?): CodeShotOutputTarget = entries.firstOrNull { target ->
+            target.name == value
+        } ?: CLIPBOARD
     }
 }

@@ -83,7 +83,9 @@ abstract class ShiftTabAction(private val orientation: TabOrientation) : DumbAwa
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun getCurrentSplitIndex(fileEditorManagerEx: FileEditorManagerEx): Int = fileEditorManagerEx.windows.indexOfFirst { it == fileEditorManagerEx.currentWindow }
+    private fun getCurrentSplitIndex(fileEditorManagerEx: FileEditorManagerEx): Int = fileEditorManagerEx.windows.indexOfFirst {
+        it == fileEditorManagerEx.currentWindow
+    }
 
     /**
      * Reopens the moved file in the target split and restores editor keyboard focus.

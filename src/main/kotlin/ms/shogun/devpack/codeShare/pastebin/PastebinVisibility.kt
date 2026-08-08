@@ -29,9 +29,8 @@ enum class PastebinVisibility(val apiValue: String, private val labelKey: String
          * @author Almighty-Shogun
          * @since 1.0.0
          */
-        fun from(value: String?): PastebinVisibility =
-            entries.firstOrNull { visibility ->
-                visibility.name == value
-            } ?: UNLISTED
+        fun from(value: String?): PastebinVisibility = entries.firstOrNull { visibility ->
+            visibility.name == value
+        } ?: UNLISTED
     }
 }

@@ -20,13 +20,11 @@ object ProjectViewToolWindow {
      * @author Almighty-Shogun
      * @since 1.1.0
      */
-    fun hideIfVisible(project: Project) {
-        ToolWindowManager
-            .getInstance(project)
-            .getToolWindow(PROJECT_TOOL_WINDOW_ID)
-            ?.takeIf { toolWindow ->
-                toolWindow.isVisible
-            }
-            ?.hide()
-    }
+    fun hideIfVisible(project: Project) = ToolWindowManager
+        .getInstance(project)
+        .getToolWindow(PROJECT_TOOL_WINDOW_ID)
+        ?.takeIf { toolWindow ->
+            toolWindow.isVisible
+        }
+        ?.hide()
 }

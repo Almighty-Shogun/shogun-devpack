@@ -100,18 +100,17 @@ enum class LicensePlaceholder(val token: String, val label: String) {
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    fun defaultValue(): String =
-        when (this) {
-            YEAR,
-            YYYY,
-            YEAR_CAPITALIZED -> Year.now().value.toString()
+    fun defaultValue(): String = when (this) {
+        YEAR,
+        YYYY,
+        YEAR_CAPITALIZED -> Year.now().value.toString()
 
-            FULL_NAME,
-            COPYRIGHT_OWNER,
-            COPYRIGHT_HOLDER -> System.getProperty("user.name").orEmpty()
+        FULL_NAME,
+        COPYRIGHT_OWNER,
+        COPYRIGHT_HOLDER -> System.getProperty("user.name").orEmpty()
 
-            else -> ""
-        }
+        else -> ""
+    }
 
     /**
      * Returns this placeholder as it appears in bundled license text.
