@@ -5,13 +5,13 @@ import java.awt.event.KeyEvent
 import java.awt.KeyEventDispatcher
 import java.awt.KeyboardFocusManager
 
-import javax.swing.SwingUtilities
-
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.util.Disposer
 import com.intellij.openapi.application.ApplicationManager
 
 import org.jetbrains.plugins.terminal.ShellTerminalWidget
+
+import ms.shogun.devpack.utils.hasFocusInside
 
 /**
  * Forwards Escape to the active AI terminal before the IDE can treat it as editor focus navigation.
@@ -37,7 +37,7 @@ internal object AiTerminalEscapeKeyForwarder {
         val focusManager = KeyboardFocusManager.getCurrentKeyboardFocusManager()
 
         val dispatcher = KeyEventDispatcher { event ->
-            if (!shouldForward(event, widget, component, focusManager, activeSession)) {
+            if (!shouldForward(event, widget, component, activeSession)) {
                 return@KeyEventDispatcher false
             }
 
@@ -60,7 +60,6 @@ internal object AiTerminalEscapeKeyForwarder {
      * @param event Key event to inspect.
      * @param widget Terminal widget that installed the dispatcher.
      * @param component Root Swing component for the terminal.
-     * @param focusManager Focus manager used to verify terminal focus ownership.
      * @param activeSession Resolver for the currently active AI terminal session.
      *
      * @return Whether Escape should be forwarded to the terminal process.
@@ -72,27 +71,10 @@ internal object AiTerminalEscapeKeyForwarder {
         event: KeyEvent,
         widget: ShellTerminalWidget,
         component: Component,
-        focusManager: KeyboardFocusManager,
         activeSession: () -> ShellTerminalWidget?
     ): Boolean = event.isPlainEscapePress()
         && activeSession() === widget
-        && focusManager.hasFocusInside(component)
-
-    /**
-     * Checks whether focus is currently inside the terminal component hierarchy.
-     *
-     * @param component Root Swing component for the terminal.
-     *
-     * @return Whether the current focus owner is the terminal or one of its children.
-     *
-     * @author Almighty-Shogun
-     * @since 1.2.1
-     */
-    private fun KeyboardFocusManager.hasFocusInside(component: Component): Boolean {
-        val focusOwner = focusOwner ?: return false
-
-        return focusOwner === component || SwingUtilities.isDescendingFrom(focusOwner, component)
-    }
+        && hasFocusInside(component)
 
     /**
      * Checks whether the event is an unmodified Escape key press.

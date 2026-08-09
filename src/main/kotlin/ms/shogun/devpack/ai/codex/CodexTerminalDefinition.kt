@@ -1,5 +1,7 @@
 package ms.shogun.devpack.ai.codex
 
+import java.awt.event.KeyEvent
+
 import com.intellij.openapi.project.Project
 import com.intellij.util.execution.ParametersListUtil
 
@@ -19,6 +21,8 @@ object CodexTerminalDefinition : AiTerminalDefinition {
     override val toolWindowId = "Codex"
     override val emptyTextMessageKey = "ai.codex.empty-text"
     override val closeSessionMessageKey = "ai.codex.close-session"
+    override val toggleKeyCode = KeyEvent.VK_NUMPAD1
+    override val toggleKeyCharacter = '1'
 
     override fun isEnabled(): Boolean = ShogunDevPackSettings.instance.codexEnabled
 

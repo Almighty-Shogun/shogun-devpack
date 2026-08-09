@@ -133,6 +133,19 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
             state.activeSession
         }
 
+        AiTerminalToggleShortcutHandler.install(project, widget, sessionDisposable) {
+            state.activeSession
+        }
+
+        AiTerminalInterruptHandler.install(
+            widget,
+            sessionDisposable,
+            { state.activeSession },
+            { restartSession(project, parentDisposable, state, widget, sessionDisposable) },
+        )
+
+        monitorSession(project, parentDisposable, state, widget, sessionDisposable)
+
         state.sessionPanel.removeAll()
         state.sessionPanel.add(widget.component, BorderLayout.CENTER)
 
@@ -140,6 +153,91 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
         state.sessionPanel.repaint()
 
         focusActiveSession(project, state)
+    }
+
+    /**
+     * Restarts the AI terminal session when the underlying process or shell command exits unexpectedly.
+     *
+     * @param project Current project.
+     * @param parentDisposable Parent disposable used to own the replacement terminal session.
+     * @param state Project tool-window state that owns the active session.
+     * @param widget Terminal widget whose process should be monitored.
+     * @param sessionDisposable Disposable that owns the monitored terminal session.
+     *
+     * @author Almighty-Shogun
+     * @since Unreleased
+     */
+    private fun monitorSession(
+        project: Project,
+        parentDisposable: Disposable,
+        state: AiTerminalSessionState,
+        widget: ShellTerminalWidget,
+        sessionDisposable: Disposable
+    ) {
+        val connector = widget.processTtyConnector ?: return
+
+        ApplicationManager.getApplication().executeOnPooledThread {
+            var commandWasRunning = false
+
+            while (!project.isDisposed && state.activeSession === widget && connector.isConnected) {
+                val commandIsRunning = runCatching {
+                    widget.hasRunningCommands()
+                }.getOrNull()
+
+                if (commandIsRunning == true) {
+                    commandWasRunning = true
+                }
+
+                if (commandWasRunning && commandIsRunning == false) {
+                    restartSession(project, parentDisposable, state, widget, sessionDisposable)
+
+                    return@executeOnPooledThread
+                }
+
+                Thread.sleep(SESSION_MONITOR_INTERVAL_MILLIS)
+            }
+
+            if (!project.isDisposed && state.activeSession === widget) {
+                restartSession(project, parentDisposable, state, widget, sessionDisposable)
+            }
+        }
+    }
+
+    /**
+     * Replaces the dead terminal session when it is still the active session.
+     *
+     * @param project Current project.
+     * @param parentDisposable Parent disposable used to own the replacement terminal session.
+     * @param state Project tool-window state that owns the active session.
+     * @param widget Terminal widget that should be replaced.
+     * @param sessionDisposable Disposable that owns the terminal session.
+     *
+     * @author Almighty-Shogun
+     * @since Unreleased
+     */
+    private fun restartSession(
+        project: Project,
+        parentDisposable: Disposable,
+        state: AiTerminalSessionState,
+        widget: ShellTerminalWidget,
+        sessionDisposable: Disposable
+    ) {
+        if (project.isDisposed || state.activeSession !== widget) {
+            return
+        }
+
+        ApplicationManager.getApplication().invokeLater {
+            if (project.isDisposed || state.activeSession !== widget) {
+                return@invokeLater
+            }
+
+            state.activeSession = null
+            state.activeSessionDisposable = null
+            resetSessionPanel(state)
+            Disposer.dispose(sessionDisposable)
+
+            startSession(project, parentDisposable, state)
+        }
     }
 
     /**
@@ -163,7 +261,7 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
                         focusActiveSession(project, state)
                     }
                 }
-            },
+            }
         )
 
     /**
@@ -416,5 +514,6 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
 
     private companion object {
         const val PATH_ENVIRONMENT_VARIABLE = "PATH"
+        const val SESSION_MONITOR_INTERVAL_MILLIS = 1000L
     }
 }
