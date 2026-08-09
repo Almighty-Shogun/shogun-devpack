@@ -18,7 +18,7 @@ import ms.shogun.devpack.utils.hasFocusInside
  * Handles AI terminal toggle shortcuts before the focused terminal can consume them.
  *
  * @author Almighty-Shogun
- * @since Unreleased
+ * @since 1.4.1
  */
 internal object AiTerminalToggleShortcutHandler {
     /**
@@ -30,7 +30,7 @@ internal object AiTerminalToggleShortcutHandler {
      * @param activeSession Resolver for the currently active AI terminal session.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.1
      */
     fun install(
         project: Project,
@@ -90,7 +90,7 @@ internal object AiTerminalToggleShortcutHandler {
      * @return The matching AI terminal definition, or `null` when the key event is unrelated.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.1
      */
     private fun targetDefinition(
         event: KeyEvent,
@@ -121,7 +121,7 @@ internal object AiTerminalToggleShortcutHandler {
      * @return Whether the generated typed character should be suppressed.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.1
      */
     private fun shouldSuppressShortcutText(event: KeyEvent, suppressedDefinition: AiTerminalDefinition?): Boolean =
         suppressedDefinition != null
@@ -138,7 +138,7 @@ internal object AiTerminalToggleShortcutHandler {
      * @return Whether the generated key release should be suppressed.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.1
      */
     private fun shouldSuppressShortcutRelease(event: KeyEvent, suppressedDefinition: AiTerminalDefinition?): Boolean =
         suppressedDefinition != null

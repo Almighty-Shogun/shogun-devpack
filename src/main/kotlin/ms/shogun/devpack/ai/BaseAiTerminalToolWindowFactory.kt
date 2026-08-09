@@ -165,7 +165,7 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
      * @param sessionDisposable Disposable that owns the monitored terminal session.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.1
      */
     private fun monitorSession(
         project: Project,
@@ -213,7 +213,7 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
      * @param sessionDisposable Disposable that owns the terminal session.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.1
      */
     private fun restartSession(
         project: Project,

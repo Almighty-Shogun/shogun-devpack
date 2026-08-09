@@ -15,7 +15,7 @@ import ms.shogun.devpack.projectView.ProjectViewToolWindow
  * Toggles AI terminal tool windows from actions and terminal-owned shortcuts.
  *
  * @author Almighty-Shogun
- * @since Unreleased
+ * @since 1.4.1
  */
 internal object AiTerminalToolWindowToggle {
     private val hiddenProjectViewToolWindows = Collections.synchronizedMap(WeakHashMap<Project, MutableSet<String>>())
@@ -27,7 +27,7 @@ internal object AiTerminalToolWindowToggle {
      * @param definition AI terminal metadata used to find the target tool window.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.1
      */
     fun toggle(project: Project, definition: AiTerminalDefinition) {
         if (!definition.isEnabled()) {
@@ -53,7 +53,7 @@ internal object AiTerminalToolWindowToggle {
      * @return Whether toggling should close the visible tool window.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.1
      */
     private fun isActiveToolWindow(toolWindow: ToolWindow): Boolean = toolWindow.isActive || hasFocusInside(toolWindow.component)
 
@@ -123,7 +123,7 @@ internal object AiTerminalToolWindowToggle {
      * @return Whether at least one tracked AI terminal is still visible.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.1
      */
     private fun hasVisibleToolWindow(project: Project, toolWindowIds: Set<String>): Boolean {
         val toolWindowManager = ToolWindowManager.getInstance(project)

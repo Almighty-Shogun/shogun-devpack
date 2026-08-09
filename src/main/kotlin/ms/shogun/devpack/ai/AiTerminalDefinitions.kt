@@ -7,7 +7,7 @@ import ms.shogun.devpack.ai.claude.ClaudeTerminalDefinition
  * Shared registry for AI terminal integrations that expose tool-window shortcuts.
  *
  * @author Almighty-Shogun
- * @since Unreleased
+ * @since 1.4.1
  */
 internal object AiTerminalDefinitions {
     val all: List<AiTerminalDefinition> = listOf(

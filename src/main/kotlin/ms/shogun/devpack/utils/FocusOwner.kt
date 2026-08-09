@@ -13,7 +13,7 @@ import javax.swing.SwingUtilities
  * @return Whether the current focus owner is the component or one of its children.
  *
  * @author Almighty-Shogun
- * @since Unreleased
+ * @since 1.4.1
  */
 fun hasFocusInside(component: Component): Boolean {
     val focusOwner = KeyboardFocusManager

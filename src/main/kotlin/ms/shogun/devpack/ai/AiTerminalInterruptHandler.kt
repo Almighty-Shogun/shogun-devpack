@@ -17,7 +17,7 @@ import ms.shogun.devpack.utils.hasFocusInside
  * Handles Ctrl+C interrupts in AI terminals without stealing copy from selected terminal text.
  *
  * @author Almighty-Shogun
- * @since Unreleased
+ * @since 1.4.1
  */
 internal object AiTerminalInterruptHandler {
     private const val INTERRUPT_CHARACTER = "\u0003"
@@ -32,7 +32,7 @@ internal object AiTerminalInterruptHandler {
      * @param restartSession Callback that replaces this terminal session.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.1
      */
     fun install(
         widget: ShellTerminalWidget,
@@ -76,7 +76,7 @@ internal object AiTerminalInterruptHandler {
      * @return Whether Ctrl+C should be handled by this AI terminal session.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.1
      */
     private fun shouldInterrupt(
         event: KeyEvent,
@@ -96,7 +96,7 @@ internal object AiTerminalInterruptHandler {
      * @return Whether selected terminal text exists.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.1
      */
     private fun ShellTerminalWidget.hasSelectedText(): Boolean = !runCatching {
         selectedText
@@ -109,7 +109,7 @@ internal object AiTerminalInterruptHandler {
      * @param restartSession Callback that replaces this terminal session.
      *
      * @author Almighty-Shogun
-     * @since Unreleased
+     * @since 1.4.1
      */
     private fun sendInterruptAndRestart(widget: ShellTerminalWidget, restartSession: () -> Unit) = ApplicationManager.getApplication()
         .executeOnPooledThread {
