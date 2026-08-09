@@ -1,5 +1,7 @@
 package ms.shogun.devpack.ai.claude
 
+import java.awt.event.KeyEvent
+
 import com.intellij.openapi.project.Project
 import com.intellij.util.execution.ParametersListUtil
 
@@ -19,6 +21,8 @@ object ClaudeTerminalDefinition : AiTerminalDefinition {
     override val toolWindowId = "Claude"
     override val emptyTextMessageKey = "ai.claude.empty-text"
     override val closeSessionMessageKey = "ai.claude.close-session"
+    override val toggleKeyCode = KeyEvent.VK_NUMPAD3
+    override val toggleKeyCharacter = '3'
 
     override fun isEnabled(): Boolean = ShogunDevPackSettings.instance.claudeEnabled
 

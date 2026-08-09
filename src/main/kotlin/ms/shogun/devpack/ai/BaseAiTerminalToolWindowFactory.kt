@@ -133,6 +133,10 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
             state.activeSession
         }
 
+        AiTerminalToggleShortcutHandler.install(project, widget, sessionDisposable) {
+            state.activeSession
+        }
+
         state.sessionPanel.removeAll()
         state.sessionPanel.add(widget.component, BorderLayout.CENTER)
 
