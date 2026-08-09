@@ -8,6 +8,7 @@
 - Fixed Codex and Claude terminal shortcuts so their generated numpad text is not printed into the focused terminal prompt.
 - Fixed Codex and Claude terminal shortcuts so either focused AI terminal can switch directly to the other AI terminal.
 - Fixed Project View restoration when switching between Codex and Claude terminals before closing the active AI terminal.
+- Fixed Codex and Claude terminals so Ctrl+C with no selected terminal text restarts the AI session instead of leaving a frozen terminal.
 
 ## [1.4.0]
 
