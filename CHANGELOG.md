@@ -1,5 +1,11 @@
 # Shogun's DevPack Changelog
 
+## [1.4.3]
+
+### Fixed
+
+- Fixed Codex and Claude terminals so exiting the CLI normally, for example with `/exit`, closes the session and its tool window instead of leaving a dead terminal.
+
 ## [1.4.2]
 
 ### Changed

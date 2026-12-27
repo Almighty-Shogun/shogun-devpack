@@ -58,7 +58,7 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
 
         toolWindow.setTitleActions(
             listOf(
-                createReloadSessionAction(project, toolWindow.disposable, state),
+                createReloadSessionAction(project, toolWindow, state),
                 createCloseSessionAction(toolWindow, state),
             )
         )
@@ -72,7 +72,7 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
         }
 
         ApplicationManager.getApplication().invokeLater {
-            startSession(project, toolWindow.disposable, state)
+            startSession(project, toolWindow, state)
             focusActiveSession(project, state)
         }
     }
@@ -83,13 +83,13 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
      * Starts a new AI terminal session when no session is currently active.
      *
      * @param project Project used to resolve terminal startup options.
-     * @param parentDisposable Parent disposable used to own the terminal session.
+     * @param toolWindow AI terminal tool window that owns the terminal session.
      * @param state Project tool-window state that owns the active session.
      *
      * @author Almighty-Shogun
      * @since 1.0.0
      */
-    private fun startSession(project: Project, parentDisposable: Disposable, state: AiTerminalSessionState) {
+    private fun startSession(project: Project, toolWindow: ToolWindow, state: AiTerminalSessionState) {
         if (state.activeSession != null) {
             return
         }
@@ -120,8 +120,9 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
 
         state.activeSession = widget
         state.activeSessionDisposable = sessionDisposable
+        state.interruptSent = false
 
-        Disposer.register(parentDisposable, sessionDisposable)
+        Disposer.register(toolWindow.disposable, sessionDisposable)
         Disposer.register(sessionDisposable) {
             if (state.activeSession === widget) {
                 state.activeSession = null
@@ -141,10 +142,11 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
             widget,
             sessionDisposable,
             { state.activeSession },
-            { restartSession(project, parentDisposable, state, widget, sessionDisposable) },
+            { state.interruptSent = true },
+            { restartSession(project, toolWindow, state, widget, sessionDisposable) },
         )
 
-        monitorSession(project, parentDisposable, state, widget, sessionDisposable)
+        monitorSession(project, toolWindow, state, widget)
 
         state.sessionPanel.removeAll()
         state.sessionPanel.add(widget.component, BorderLayout.CENTER)
@@ -156,58 +158,50 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
     }
 
     /**
-     * Restarts the AI terminal session when the underlying process or shell command exits unexpectedly.
+     * Closes the AI terminal session and hides the tool window when the underlying process exits normally.
+     *
+     * A non-zero exit code keeps the terminal and its output visible. An interrupted session is left to [restartSession].
      *
      * @param project Current project.
-     * @param parentDisposable Parent disposable used to own the replacement terminal session.
+     * @param toolWindow AI terminal tool window.
      * @param state Project tool-window state that owns the active session.
      * @param widget Terminal widget whose process should be monitored.
-     * @param sessionDisposable Disposable that owns the monitored terminal session.
      *
      * @author Almighty-Shogun
      * @since 1.4.1
      */
     private fun monitorSession(
         project: Project,
-        parentDisposable: Disposable,
+        toolWindow: ToolWindow,
         state: AiTerminalSessionState,
-        widget: ShellTerminalWidget,
-        sessionDisposable: Disposable
+        widget: ShellTerminalWidget
     ) {
-        val connector = widget.processTtyConnector ?: return
-
         ApplicationManager.getApplication().executeOnPooledThread {
-            var commandWasRunning = false
+            // The platform connects the process after the widget is created.
+            var connector = widget.processTtyConnector
 
-            while (!project.isDisposed && state.activeSession === widget && connector.isConnected) {
-                val commandIsRunning = runCatching {
-                    widget.hasRunningCommands()
-                }.getOrNull()
-
-                if (commandIsRunning == true) {
-                    commandWasRunning = true
-                }
-
-                if (commandWasRunning && commandIsRunning == false) {
-                    restartSession(project, parentDisposable, state, widget, sessionDisposable)
-
-                    return@executeOnPooledThread
-                }
-
+            while (!project.isDisposed && state.activeSession === widget && (connector == null || connector.isConnected)) {
                 Thread.sleep(SESSION_MONITOR_INTERVAL_MILLIS)
+                connector = widget.processTtyConnector
             }
 
-            if (!project.isDisposed && state.activeSession === widget) {
-                restartSession(project, parentDisposable, state, widget, sessionDisposable)
+            if (connector == null || connector.isConnected || connector.process.exitValue() != 0) {
+                return@executeOnPooledThread
+            }
+
+            ApplicationManager.getApplication().invokeLater {
+                if (!project.isDisposed && state.activeSession === widget && !state.interruptSent) {
+                    closeSession(toolWindow, state)
+                }
             }
         }
     }
 
     /**
-     * Replaces the dead terminal session when it is still the active session.
+     * Replaces the terminal session after a Ctrl+C interrupt when it is still the active session.
      *
      * @param project Current project.
-     * @param parentDisposable Parent disposable used to own the replacement terminal session.
+     * @param toolWindow AI terminal tool window that owns the replacement terminal session.
      * @param state Project tool-window state that owns the active session.
      * @param widget Terminal widget that should be replaced.
      * @param sessionDisposable Disposable that owns the terminal session.
@@ -217,7 +211,7 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
      */
     private fun restartSession(
         project: Project,
-        parentDisposable: Disposable,
+        toolWindow: ToolWindow,
         state: AiTerminalSessionState,
         widget: ShellTerminalWidget,
         sessionDisposable: Disposable
@@ -236,7 +230,7 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
             resetSessionPanel(state)
             Disposer.dispose(sessionDisposable)
 
-            startSession(project, parentDisposable, state)
+            startSession(project, toolWindow, state)
         }
     }
 
@@ -257,7 +251,7 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
             object : ToolWindowManagerListener {
                 override fun toolWindowShown(shownToolWindow: ToolWindow) {
                     if (shownToolWindow.id == definition.toolWindowId) {
-                        startSession(project, toolWindow.disposable, state)
+                        startSession(project, toolWindow, state)
                         focusActiveSession(project, state)
                     }
                 }
@@ -301,17 +295,17 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
      * Reloads the active terminal session without hiding the tool window.
      *
      * @param project Current project.
-     * @param parentDisposable Parent disposable used to own the replacement terminal session.
+     * @param toolWindow AI terminal tool window that owns the replacement terminal session.
      * @param state Project tool-window state that owns the active session.
      *
      * @author Almighty-Shogun
      * @since 1.3.0
      */
-    private fun reloadSession(project: Project, parentDisposable: Disposable, state: AiTerminalSessionState) {
+    private fun reloadSession(project: Project, toolWindow: ToolWindow, state: AiTerminalSessionState) {
         stopSession(state)
         resetSessionPanel(state)
 
-        startSession(project, parentDisposable, state)
+        startSession(project, toolWindow, state)
         focusActiveSession(project, state)
     }
 
@@ -367,7 +361,7 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
      * Creates the title-bar action that reloads the current terminal session.
      *
      * @param project Current project.
-     * @param parentDisposable Parent disposable used to own the replacement terminal session.
+     * @param toolWindow AI terminal tool window that owns the replacement terminal session.
      * @param state Project tool-window state that owns the active session.
      *
      * @return Action displayed in the tool-window title bar.
@@ -378,12 +372,12 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
     @Suppress("DialogTitleCapitalization")
     private fun createReloadSessionAction(
         project: Project,
-        parentDisposable: Disposable,
+        toolWindow: ToolWindow,
         state: AiTerminalSessionState,
     ): DumbAwareAction =
         object : DumbAwareAction(message("ai.reload-session", definition.toolWindowId), null, reloadSessionIcon()) {
             override fun actionPerformed(event: AnActionEvent) {
-                reloadSession(project, parentDisposable, state)
+                reloadSession(project, toolWindow, state)
             }
 
             override fun update(event: AnActionEvent) {
@@ -503,6 +497,7 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
      * @property sessionPanel Panel that owns this terminal widget.
      * @property activeSession Terminal widget currently running in this content.
      * @property activeSessionDisposable Disposable that owns the current terminal widget.
+     * @property interruptSent Whether Ctrl+C was sent to the active session, which is then restarted instead of closed.
      *
      * @author Almighty-Shogun
      * @since 1.3.0
@@ -510,6 +505,7 @@ abstract class BaseAiTerminalToolWindowFactory(private val definition: AiTermina
     private class AiTerminalSessionState(val sessionPanel: JBPanelWithEmptyText) {
         var activeSession: ShellTerminalWidget? = null
         var activeSessionDisposable: Disposable? = null
+        var interruptSent = false
     }
 
     private companion object {

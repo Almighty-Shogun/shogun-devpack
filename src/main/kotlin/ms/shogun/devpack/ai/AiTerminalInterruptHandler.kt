@@ -29,6 +29,7 @@ internal object AiTerminalInterruptHandler {
      * @param widget Terminal widget that should receive Ctrl+C.
      * @param sessionDisposable Disposable that removes the dispatcher when the session ends.
      * @param activeSession Resolver for the currently active AI terminal session.
+     * @param interruptStarted Callback invoked on the EDT before Ctrl+C is sent to the terminal process.
      * @param restartSession Callback that replaces this terminal session.
      *
      * @author Almighty-Shogun
@@ -38,6 +39,7 @@ internal object AiTerminalInterruptHandler {
         widget: ShellTerminalWidget,
         sessionDisposable: Disposable,
         activeSession: () -> ShellTerminalWidget?,
+        interruptStarted: () -> Unit,
         restartSession: () -> Unit
     ) {
         val component = widget.component
@@ -53,6 +55,7 @@ internal object AiTerminalInterruptHandler {
             }
 
             event.consume()
+            interruptStarted()
             sendInterruptAndRestart(widget, restartSession)
 
             true
