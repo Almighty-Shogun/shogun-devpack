@@ -1,5 +1,11 @@
 # Shogun's DevPack Changelog
 
+## [1.4.2]
+
+### Changed
+
+- Bumped dependencies, including Gradle, Kotlin, the IntelliJ Platform Gradle plugin, and the IntelliJ IDEA platform.
+
 ## [1.4.1]
 
 ### Fixed
