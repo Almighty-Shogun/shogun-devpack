@@ -98,12 +98,14 @@ internal object AiTerminalEscapeKeyForwarder {
      * @since 1.2.1
      */
     private fun sendEscape(widget: ShellTerminalWidget) = ApplicationManager.getApplication().executeOnPooledThread {
-        runCatching {
+        try {
             widget.executeWithTtyConnector { ttyConnector ->
                 if (ttyConnector.isConnected) {
                     ttyConnector.write(ESCAPE_CHARACTER)
                 }
             }
+        } catch (_: Throwable) {
+            // Forwarding is best effort.
         }
     }
 }

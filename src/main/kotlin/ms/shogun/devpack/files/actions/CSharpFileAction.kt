@@ -4,10 +4,10 @@ import java.util.Properties
 
 import com.intellij.psi.PsiFile
 import com.intellij.psi.PsiDirectory
+import com.intellij.ide.util.EditorHelper
 import com.intellij.openapi.project.Project
 import com.intellij.ide.fileTemplates.FileTemplate
 import com.intellij.ide.fileTemplates.FileTemplateUtil
-import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.ide.fileTemplates.FileTemplateManager
 
 import ms.shogun.devpack.PluginIcons
@@ -137,7 +137,7 @@ class CSharpFileAction : BaseTemplateFileAction(
             directory
         ).containingFile
 
-        FileEditorManager.getInstance(project).openFile(createdFile.virtualFile, true)
+        EditorHelper.openInEditor(createdFile, false, true)
 
         return createdFile
     }

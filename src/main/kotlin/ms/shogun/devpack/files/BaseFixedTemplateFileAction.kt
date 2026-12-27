@@ -4,13 +4,13 @@ import java.util.Properties
 
 import com.intellij.psi.PsiFile
 import com.intellij.psi.PsiDirectory
+import com.intellij.ide.util.EditorHelper
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.project.DumbAware
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.ide.fileTemplates.FileTemplate
 import com.intellij.openapi.actionSystem.LangDataKeys
 import com.intellij.openapi.actionSystem.AnActionEvent
-import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.ide.fileTemplates.FileTemplateManager
 import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.ide.fileTemplates.actions.AttributesDefaults
@@ -52,7 +52,7 @@ abstract class BaseFixedTemplateFileAction(
             createPsiFile(project, directory, fileTemplate, properties)
         }.onSuccess { file ->
             file?.let {
-                FileEditorManager.getInstance(project).openFile(it.virtualFile, true)
+                EditorHelper.openInEditor(it, false, true)
             }
         }.onFailure { error ->
             notifications.error(project, message("file.create.error", error.message.orEmpty()))

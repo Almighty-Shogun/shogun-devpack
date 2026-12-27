@@ -113,12 +113,14 @@ internal object AiTerminalInterruptHandler {
      */
     private fun sendInterruptAndRestart(widget: ShellTerminalWidget, restartSession: () -> Unit) = ApplicationManager.getApplication()
         .executeOnPooledThread {
-            runCatching {
+            try {
                 widget.executeWithTtyConnector { ttyConnector ->
                     if (ttyConnector.isConnected) {
                         ttyConnector.write(INTERRUPT_CHARACTER)
                     }
                 }
+            } catch (_: Throwable) {
+                // The session restarts even when the interrupt cannot be sent.
             }
 
             Thread.sleep(RESTART_DELAY_MILLIS)

@@ -4,11 +4,11 @@ import java.util.Properties
 
 import com.intellij.psi.PsiFile
 import com.intellij.psi.PsiDirectory
+import com.intellij.ide.util.EditorHelper
 import com.intellij.psi.PsiDocumentManager
 import com.intellij.openapi.project.Project
 import com.intellij.ide.fileTemplates.FileTemplate
 import com.intellij.openapi.command.WriteCommandAction
-import com.intellij.openapi.fileEditor.FileEditorManager
 
 import ms.shogun.devpack.PluginIcons
 import ms.shogun.devpack.files.TemplateKind
@@ -118,7 +118,7 @@ class VueFileAction : BaseTemplateFileAction(
             exportStatement = "export { default as $componentName } from './$componentDirectoryName'",
         )
 
-        FileEditorManager.getInstance(project).openFile(componentFile.virtualFile, true)
+        EditorHelper.openInEditor(componentFile, false, true)
 
         return componentFile
     }
